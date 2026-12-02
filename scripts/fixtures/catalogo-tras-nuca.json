@@ -1,0 +1,838 @@
+{
+"_por_que": "Recorte del catálogo de ejercicios (apps/shared/catalogo-ejercicios.json de la nativa, 01/12): los cuatro gestos donde caen los tras nuca, Chain_Press y Seated_Triceps_Press. Sin fotos. Para scripts/test-tras-nuca.mjs.",
+"filas": [
+{
+"slug_en": "Alternating_Cable_Shoulder_Press",
+"name_en": "Alternating Cable Shoulder Press",
+"primary_muscle": "shoulders",
+"equipment": "cable",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Alternating_Floor_Press",
+"name_en": "Alternating Floor Press",
+"primary_muscle": "chest",
+"equipment": "kettlebells",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Alternating_Kettlebell_Press",
+"name_en": "Alternating Kettlebell Press",
+"primary_muscle": "shoulders",
+"equipment": "kettlebells",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Anti-Gravity_Press",
+"name_en": "Anti-Gravity Press",
+"primary_muscle": "shoulders",
+"equipment": "barbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Arnold_Dumbbell_Press",
+"name_en": "Arnold Dumbbell Press",
+"primary_muscle": "shoulders",
+"equipment": "dumbbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Band_Assisted_Pull-Up",
+"name_en": "Band Assisted Pull-Up",
+"primary_muscle": "lats",
+"equipment": "other",
+"patron_movimiento": "jalon_vertical"
+},
+{
+"slug_en": "Band_Skull_Crusher",
+"name_en": "Band Skull Crusher",
+"primary_muscle": "triceps",
+"equipment": "bands",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Barbell_Bench_Press_-_Medium_Grip",
+"name_en": "Barbell Bench Press - Medium Grip",
+"primary_muscle": "chest",
+"equipment": "barbell",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Barbell_Guillotine_Bench_Press",
+"name_en": "Barbell Guillotine Bench Press",
+"primary_muscle": "chest",
+"equipment": "barbell",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Barbell_Shoulder_Press",
+"name_en": "Barbell Shoulder Press",
+"primary_muscle": "shoulders",
+"equipment": "barbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Bench_Press_-_With_Bands",
+"name_en": "Bench Press - With Bands",
+"primary_muscle": "chest",
+"equipment": "bands",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Cable_Chest_Press",
+"name_en": "Cable Chest Press",
+"primary_muscle": "chest",
+"equipment": "cable",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Cable_Incline_Triceps_Extension",
+"name_en": "Cable Incline Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "cable",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Cable_Lying_Triceps_Extension",
+"name_en": "Cable Lying Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "cable",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Cable_One_Arm_Tricep_Extension",
+"name_en": "Cable One Arm Tricep Extension",
+"primary_muscle": "triceps",
+"equipment": "cable",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Cable_Rope_Overhead_Triceps_Extension",
+"name_en": "Cable Rope Overhead Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "cable",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Cable_Shoulder_Press",
+"name_en": "Cable Shoulder Press",
+"primary_muscle": "shoulders",
+"equipment": "cable",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Chain_Handle_Extension",
+"name_en": "Chain Handle Extension",
+"primary_muscle": "triceps",
+"equipment": "other",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Chain_Press",
+"name_en": "Chain Press",
+"primary_muscle": "chest",
+"equipment": "other",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Chin-Up",
+"name_en": "Chin-Up",
+"primary_muscle": "lats",
+"equipment": "body only",
+"patron_movimiento": "jalon_vertical"
+},
+{
+"slug_en": "Clean_and_Press",
+"name_en": "Clean and Press",
+"primary_muscle": "shoulders",
+"equipment": "barbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Clock_Push-Up",
+"name_en": "Clock Push-Up",
+"primary_muscle": "chest",
+"equipment": "body only",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Close-Grip_Front_Lat_Pulldown",
+"name_en": "Close-Grip Front Lat Pulldown",
+"primary_muscle": "lats",
+"equipment": "cable",
+"patron_movimiento": "jalon_vertical"
+},
+{
+"slug_en": "Cuban_Press",
+"name_en": "Cuban Press",
+"primary_muscle": "shoulders",
+"equipment": "dumbbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Decline_Dumbbell_Triceps_Extension",
+"name_en": "Decline Dumbbell Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "dumbbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Decline_EZ_Bar_Triceps_Extension",
+"name_en": "Decline EZ Bar Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "barbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Decline_Push-Up",
+"name_en": "Decline Push-Up",
+"primary_muscle": "chest",
+"equipment": null,
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Double_Kettlebell_Push_Press",
+"name_en": "Double Kettlebell Push Press",
+"primary_muscle": "shoulders",
+"equipment": "kettlebells",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Dumbbell_Bench_Press",
+"name_en": "Dumbbell Bench Press",
+"primary_muscle": "chest",
+"equipment": "dumbbell",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Dumbbell_Bench_Press_with_Neutral_Grip",
+"name_en": "Dumbbell Bench Press with Neutral Grip",
+"primary_muscle": "chest",
+"equipment": "dumbbell",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Dumbbell_One-Arm_Shoulder_Press",
+"name_en": "Dumbbell One-Arm Shoulder Press",
+"primary_muscle": "shoulders",
+"equipment": "dumbbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Dumbbell_One-Arm_Triceps_Extension",
+"name_en": "Dumbbell One-Arm Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "dumbbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Dumbbell_Shoulder_Press",
+"name_en": "Dumbbell Shoulder Press",
+"primary_muscle": "shoulders",
+"equipment": "dumbbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Dumbbell_Tricep_Extension_-Pronated_Grip",
+"name_en": "Dumbbell Tricep Extension -Pronated Grip",
+"primary_muscle": "triceps",
+"equipment": "dumbbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "EZ-Bar_Skullcrusher",
+"name_en": "EZ-Bar Skullcrusher",
+"primary_muscle": "triceps",
+"equipment": "e-z curl bar",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Extended_Range_One-Arm_Kettlebell_Floor_Press",
+"name_en": "Extended Range One-Arm Kettlebell Floor Press",
+"primary_muscle": "chest",
+"equipment": "kettlebells",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Forward_Drag_with_Press",
+"name_en": "Forward Drag with Press",
+"primary_muscle": "chest",
+"equipment": "other",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Full_Range-Of-Motion_Lat_Pulldown",
+"name_en": "Full Range-Of-Motion Lat Pulldown",
+"primary_muscle": "lats",
+"equipment": "cable",
+"patron_movimiento": "jalon_vertical"
+},
+{
+"slug_en": "Incline_Barbell_Triceps_Extension",
+"name_en": "Incline Barbell Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "barbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Incline_Push-Up",
+"name_en": "Incline Push-Up",
+"primary_muscle": "chest",
+"equipment": "body only",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Incline_Push-Up_Depth_Jump",
+"name_en": "Incline Push-Up Depth Jump",
+"primary_muscle": "chest",
+"equipment": "other",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Incline_Push-Up_Medium",
+"name_en": "Incline Push-Up Medium",
+"primary_muscle": "chest",
+"equipment": "body only",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Incline_Push-Up_Reverse_Grip",
+"name_en": "Incline Push-Up Reverse Grip",
+"primary_muscle": "chest",
+"equipment": "body only",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Incline_Push-Up_Wide",
+"name_en": "Incline Push-Up Wide",
+"primary_muscle": "chest",
+"equipment": "body only",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Kettlebell_Arnold_Press",
+"name_en": "Kettlebell Arnold Press",
+"primary_muscle": "shoulders",
+"equipment": "kettlebells",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Kettlebell_Seated_Press",
+"name_en": "Kettlebell Seated Press",
+"primary_muscle": "shoulders",
+"equipment": "kettlebells",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Kettlebell_Seesaw_Press",
+"name_en": "Kettlebell Seesaw Press",
+"primary_muscle": "shoulders",
+"equipment": "kettlebells",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Kneeling_Cable_Triceps_Extension",
+"name_en": "Kneeling Cable Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "cable",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Leg-Over_Floor_Press",
+"name_en": "Leg-Over Floor Press",
+"primary_muscle": "chest",
+"equipment": "kettlebells",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Leverage_Chest_Press",
+"name_en": "Leverage Chest Press",
+"primary_muscle": "chest",
+"equipment": "machine",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Leverage_Shoulder_Press",
+"name_en": "Leverage Shoulder Press",
+"primary_muscle": "shoulders",
+"equipment": "machine",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Low_Cable_Triceps_Extension",
+"name_en": "Low Cable Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "cable",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head",
+"name_en": "Lying Close-Grip Barbell Triceps Extension Behind The Head",
+"primary_muscle": "triceps",
+"equipment": "barbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Lying_Close-Grip_Barbell_Triceps_Press_To_Chin",
+"name_en": "Lying Close-Grip Barbell Triceps Press To Chin",
+"primary_muscle": "triceps",
+"equipment": "e-z curl bar",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Lying_Dumbbell_Tricep_Extension",
+"name_en": "Lying Dumbbell Tricep Extension",
+"primary_muscle": "triceps",
+"equipment": "dumbbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Lying_Triceps_Press",
+"name_en": "Lying Triceps Press",
+"primary_muscle": "triceps",
+"equipment": "e-z curl bar",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Machine_Bench_Press",
+"name_en": "Machine Bench Press",
+"primary_muscle": "chest",
+"equipment": "machine",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Machine_Shoulder_Military_Press",
+"name_en": "Machine Shoulder (Military) Press",
+"primary_muscle": "shoulders",
+"equipment": "machine",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Machine_Triceps_Extension",
+"name_en": "Machine Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "machine",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Neck_Press",
+"name_en": "Neck Press",
+"primary_muscle": "chest",
+"equipment": "barbell",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "One-Arm_Kettlebell_Floor_Press",
+"name_en": "One-Arm Kettlebell Floor Press",
+"primary_muscle": "chest",
+"equipment": "kettlebells",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "One-Arm_Kettlebell_Military_Press_To_The_Side",
+"name_en": "One-Arm Kettlebell Military Press To The Side",
+"primary_muscle": "shoulders",
+"equipment": "kettlebells",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "One-Arm_Kettlebell_Para_Press",
+"name_en": "One-Arm Kettlebell Para Press",
+"primary_muscle": "shoulders",
+"equipment": "kettlebells",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "One-Arm_Kettlebell_Push_Press",
+"name_en": "One-Arm Kettlebell Push Press",
+"primary_muscle": "shoulders",
+"equipment": "kettlebells",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "One_Arm_Dumbbell_Bench_Press",
+"name_en": "One Arm Dumbbell Bench Press",
+"primary_muscle": "chest",
+"equipment": "dumbbell",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "One_Arm_Lat_Pulldown",
+"name_en": "One Arm Lat Pulldown",
+"primary_muscle": "lats",
+"equipment": "cable",
+"patron_movimiento": "jalon_vertical"
+},
+{
+"slug_en": "One_Arm_Pronated_Dumbbell_Triceps_Extension",
+"name_en": "One Arm Pronated Dumbbell Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "dumbbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "One_Arm_Supinated_Dumbbell_Triceps_Extension",
+"name_en": "One Arm Supinated Dumbbell Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "dumbbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Overhead_Triceps",
+"name_en": "Overhead Triceps",
+"primary_muscle": "triceps",
+"equipment": "body only",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Plyo_Kettlebell_Pushups",
+"name_en": "Plyo Kettlebell Pushups",
+"primary_muscle": "chest",
+"equipment": "kettlebells",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Plyo_Push-up",
+"name_en": "Plyo Push-up",
+"primary_muscle": "chest",
+"equipment": "body only",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Pullups",
+"name_en": "Pullups",
+"primary_muscle": "lats",
+"equipment": "body only",
+"patron_movimiento": "jalon_vertical"
+},
+{
+"slug_en": "Push-Up_Wide",
+"name_en": "Push-Up Wide",
+"primary_muscle": "chest",
+"equipment": "body only",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Push-Ups_With_Feet_Elevated",
+"name_en": "Push-Ups With Feet Elevated",
+"primary_muscle": "chest",
+"equipment": "body only",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Push-Ups_With_Feet_On_An_Exercise_Ball",
+"name_en": "Push-Ups With Feet On An Exercise Ball",
+"primary_muscle": "chest",
+"equipment": "exercise ball",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Push_Press",
+"name_en": "Push Press",
+"primary_muscle": "shoulders",
+"equipment": "barbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Push_Press_-_Behind_the_Neck",
+"name_en": "Push Press - Behind the Neck",
+"primary_muscle": "shoulders",
+"equipment": "barbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Pushups",
+"name_en": "Pushups",
+"primary_muscle": "chest",
+"equipment": "body only",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Pushups_Close_and_Wide_Hand_Positions",
+"name_en": "Pushups (Close and Wide Hand Positions)",
+"primary_muscle": "chest",
+"equipment": "body only",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Rocky_Pull-Ups_Pulldowns",
+"name_en": "Rocky Pull-Ups/Pulldowns",
+"primary_muscle": "lats",
+"equipment": "other",
+"patron_movimiento": "jalon_vertical"
+},
+{
+"slug_en": "Seated_Barbell_Military_Press",
+"name_en": "Seated Barbell Military Press",
+"primary_muscle": "shoulders",
+"equipment": "barbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension",
+"name_en": "Seated Bent-Over One-Arm Dumbbell Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "dumbbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+"name_en": "Seated Bent-Over Two-Arm Dumbbell Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "dumbbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Seated_Cable_Shoulder_Press",
+"name_en": "Seated Cable Shoulder Press",
+"primary_muscle": "shoulders",
+"equipment": "cable",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Seated_Dumbbell_Press",
+"name_en": "Seated Dumbbell Press",
+"primary_muscle": "shoulders",
+"equipment": "dumbbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Seated_Triceps_Press",
+"name_en": "Seated Triceps Press",
+"primary_muscle": "triceps",
+"equipment": "dumbbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "See-Saw_Press_Alternating_Side_Press",
+"name_en": "See-Saw Press (Alternating Side Press)",
+"primary_muscle": "shoulders",
+"equipment": "dumbbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Shoulder_Press_-_With_Bands",
+"name_en": "Shoulder Press - With Bands",
+"primary_muscle": "shoulders",
+"equipment": "bands",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Single-Arm_Push-Up",
+"name_en": "Single-Arm Push-Up",
+"primary_muscle": "chest",
+"equipment": "body only",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Sled_Overhead_Triceps_Extension",
+"name_en": "Sled Overhead Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "other",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Smith_Machine_Bench_Press",
+"name_en": "Smith Machine Bench Press",
+"primary_muscle": "chest",
+"equipment": "machine",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Smith_Machine_Overhead_Shoulder_Press",
+"name_en": "Smith Machine Overhead Shoulder Press",
+"primary_muscle": "shoulders",
+"equipment": "machine",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Speed_Band_Overhead_Triceps",
+"name_en": "Speed Band Overhead Triceps",
+"primary_muscle": "triceps",
+"equipment": "bands",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Standing_Alternating_Dumbbell_Press",
+"name_en": "Standing Alternating Dumbbell Press",
+"primary_muscle": "shoulders",
+"equipment": "dumbbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Standing_Barbell_Press_Behind_Neck",
+"name_en": "Standing Barbell Press Behind Neck",
+"primary_muscle": "shoulders",
+"equipment": "barbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension",
+"name_en": "Standing Bent-Over One-Arm Dumbbell Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "dumbbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+"name_en": "Standing Bent-Over Two-Arm Dumbbell Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "dumbbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Standing_Bradford_Press",
+"name_en": "Standing Bradford Press",
+"primary_muscle": "shoulders",
+"equipment": "barbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Standing_Cable_Chest_Press",
+"name_en": "Standing Cable Chest Press",
+"primary_muscle": "chest",
+"equipment": "cable",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Standing_Dumbbell_Press",
+"name_en": "Standing Dumbbell Press",
+"primary_muscle": "shoulders",
+"equipment": "dumbbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Standing_Dumbbell_Triceps_Extension",
+"name_en": "Standing Dumbbell Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "dumbbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Standing_Low-Pulley_One-Arm_Triceps_Extension",
+"name_en": "Standing Low-Pulley One-Arm Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "cable",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Standing_Military_Press",
+"name_en": "Standing Military Press",
+"primary_muscle": "shoulders",
+"equipment": "barbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Standing_One-Arm_Dumbbell_Triceps_Extension",
+"name_en": "Standing One-Arm Dumbbell Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "dumbbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Standing_Overhead_Barbell_Triceps_Extension",
+"name_en": "Standing Overhead Barbell Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "barbell",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Standing_Palm-In_One-Arm_Dumbbell_Press",
+"name_en": "Standing Palm-In One-Arm Dumbbell Press",
+"primary_muscle": "shoulders",
+"equipment": "dumbbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Standing_Palms-In_Dumbbell_Press",
+"name_en": "Standing Palms-In Dumbbell Press",
+"primary_muscle": "shoulders",
+"equipment": "dumbbell",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Standing_Towel_Triceps_Extension",
+"name_en": "Standing Towel Triceps Extension",
+"primary_muscle": "triceps",
+"equipment": "body only",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Suspended_Push-Up",
+"name_en": "Suspended Push-Up",
+"primary_muscle": "chest",
+"equipment": "other",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Svend_Press",
+"name_en": "Svend Press",
+"primary_muscle": "chest",
+"equipment": "other",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Triceps_Overhead_Extension_with_Rope",
+"name_en": "Triceps Overhead Extension with Rope",
+"primary_muscle": "triceps",
+"equipment": "cable",
+"patron_movimiento": "extension_triceps_overhead"
+},
+{
+"slug_en": "Two-Arm_Kettlebell_Military_Press",
+"name_en": "Two-Arm Kettlebell Military Press",
+"primary_muscle": "shoulders",
+"equipment": "kettlebells",
+"patron_movimiento": "empuje_vertical_hombro"
+},
+{
+"slug_en": "Underhand_Cable_Pulldowns",
+"name_en": "Underhand Cable Pulldowns",
+"primary_muscle": "lats",
+"equipment": "cable",
+"patron_movimiento": "jalon_vertical"
+},
+{
+"slug_en": "V-Bar_Pulldown",
+"name_en": "V-Bar Pulldown",
+"primary_muscle": "lats",
+"equipment": "cable",
+"patron_movimiento": "jalon_vertical"
+},
+{
+"slug_en": "V-Bar_Pullup",
+"name_en": "V-Bar Pullup",
+"primary_muscle": "lats",
+"equipment": "body only",
+"patron_movimiento": "jalon_vertical"
+},
+{
+"slug_en": "Wide-Grip_Barbell_Bench_Press",
+"name_en": "Wide-Grip Barbell Bench Press",
+"primary_muscle": "chest",
+"equipment": "barbell",
+"patron_movimiento": "empuje_horizontal"
+},
+{
+"slug_en": "Wide-Grip_Lat_Pulldown",
+"name_en": "Wide-Grip Lat Pulldown",
+"primary_muscle": "lats",
+"equipment": "cable",
+"patron_movimiento": "jalon_vertical"
+},
+{
+"slug_en": "Wide-Grip_Pulldown_Behind_The_Neck",
+"name_en": "Wide-Grip Pulldown Behind The Neck",
+"primary_muscle": "lats",
+"equipment": "cable",
+"patron_movimiento": "jalon_vertical"
+},
+{
+"slug_en": "Wide-Grip_Rear_Pull-Up",
+"name_en": "Wide-Grip Rear Pull-Up",
+"primary_muscle": "lats",
+"equipment": "body only",
+"patron_movimiento": "jalon_vertical"
+}
+]
+}

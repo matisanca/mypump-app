@@ -194,5 +194,140 @@ console.log('Lo que la demo apagaba, prendido para la cuenta sin rutina');
   });
 }
 
+console.log('La cola de entreno de una rutina despublicada (revisión 01/12, menor 1)');
+{
+  // El IIFE real del Outbox, con dobles (como test-outbox.mjs).
+  const ini = HTML.indexOf('const Outbox = (() => {');
+  const FUENTE_OUTBOX = HTML.slice(ini, HTML.indexOf('})();', ini) + 5);
+  const dormir = (ms) => new Promise(r => setTimeout(r, ms));
+  const COLA_VIEJA = [
+    { _id: 'a1', kind: 'carga', payload: { diaId: 'dia_viejo', semana: 3, datos: { ejercicioId: 'e1', serie: 1, reps: 8 } }, dedupeKey: 'carga|e1|1', tries: 0, ts: 1 },
+    { _id: 'a2', kind: 'estado', payload: { diaId: 'dia_viejo', semana: 3, exId: 'e1', status: 'completo' }, dedupeKey: 'estado|e1', tries: 0, ts: 2 },
+    { _id: 'a3', kind: 'chat', payload: { contenido: 'hola' }, dedupeKey: 'chat_1', tries: 0, ts: 3 },
+  ];
+  // `timers`: si viene, setTimeout no corre solo; anota { fn, ms } para que el caso lo dispare a mano.
+  function montarCola({ sinRutina, online = true, chatOk = true, timers = null }) {
+    const store = { mypump_outbox_tok: JSON.stringify(COLA_VIEJA) };
+    const llamadas = [], toasts = [];
+    const DATA = { _sinRutina: sinRutina, _isDemo: false, dia: { id: 'relleno', bloques: [] }, rutina: { semana_actual: 1 } };
+    const ctx = {
+      OUTBOX_ENABLED: true, TOKEN: 'tok', DATA, _sesionId: null,
+      ensureSesionIniciada: async () => { llamadas.push('ensureSesionIniciada'); return null; },
+      navigator: { onLine: online },
+      localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } },
+      showSaveState: (e) => toasts.push(e), hideSaveToast() {}, console: { warn() {}, log() {}, error() {} },
+      setTimeout: timers ? (fn, ms) => timers.push({ fn, ms }) : setTimeout, clearTimeout: timers ? () => {} : clearTimeout,
+      Date, chatPollTick: async () => {}, marcarChatFallido() {}, hoyLocal: () => '2026-12-01',
+      window: { mypumpDB: {
+        _lastError: null,
+        getSesionDia: async () => { llamadas.push('getSesionDia'); return { id: 'ses_server' }; },
+        iniciarSesion: async () => { llamadas.push('iniciarSesion'); return { success: true, data: 'ses_server' }; },
+        registrarCarga: async () => { llamadas.push('carga'); return { success: true, data: 'id' }; },
+        marcarEjercicioEstado: async () => { llamadas.push('estado'); return { success: true, data: 'id' }; },
+        enviarChat: async () => { llamadas.push('chat'); return chatOk ? { success: true, data: 'id' } : { success: false }; },
+      } },
+    };
+    const Outbox = new Function(...Object.keys(ctx), `${FUENTE_OUTBOX}; return Outbox;`)(...Object.values(ctx));
+    return { Outbox, store, llamadas, toasts, DATA, cola: () => JSON.parse(store.mypump_outbox_tok || '[]') };
+  }
+  const pendientes = [];
+  const casoAsync = (n, f) => pendientes.push(Promise.resolve().then(f).then(
+    () => { ok++; console.log('  ✓', n); }, (e) => { mal++; console.error('  ✗', n, '\n', e.stack || e); }));
+
+  casoAsync('sin rutina: carga y estado no se mandan ni se pierden; el chat sale', async () => {
+    const { Outbox, llamadas, cola } = montarCola({ sinRutina: true });
+    Outbox.load();
+    assert.equal(Outbox.pending(), 1, 'solo el chat cuenta como pendiente');
+    await Outbox.flush();
+    await dormir(60);   // si el re-drenado se metiera en un bucle, el chat saldría más de una vez
+    assert.deepEqual(llamadas, ['chat'], 'ni sesión ni series ni estados contra el servidor');
+    assert.deepEqual(cola(), COLA_VIEJA.slice(0, 2), 'carga y estado quedan en localStorage tal cual (tries 0)');
+    assert.equal(Outbox.pending(), 0);
+  });
+  casoAsync('sin rutina y sin red, con solo entreno en cola: ni cartel de «sin conexión» ni reintentos', async () => {
+    const { Outbox, toasts, llamadas, cola, store } = montarCola({ sinRutina: true, online: false });
+    store.mypump_outbox_tok = JSON.stringify(COLA_VIEJA.slice(0, 2));
+    Outbox.load();
+    await Outbox.flush();
+    assert.deepEqual(toasts, []);
+    assert.deepEqual(llamadas, []);
+    assert.equal(cola().length, 2);
+  });
+  casoAsync('alumno normal: la misma cola se drena entera, como siempre', async () => {
+    const { Outbox, llamadas, cola } = montarCola({ sinRutina: false });
+    Outbox.load();
+    assert.equal(Outbox.pending(), 3);
+    await Outbox.flush();
+    assert.deepEqual(llamadas.filter(l => ['carga', 'estado', 'chat'].includes(l)), ['carga', 'estado', 'chat']);
+    assert.deepEqual(cola(), []);
+  });
+  casoAsync('si vuelve a tener rutina, lo retenido sale en la próxima pasada', async () => {
+    const { Outbox, llamadas, cola, DATA } = montarCola({ sinRutina: true });
+    Outbox.load();
+    await Outbox.flush();
+    DATA._sinRutina = false;
+    assert.equal(Outbox.pending(), 2);
+    await Outbox.flush();
+    assert.deepEqual(llamadas.filter(l => ['carga', 'estado'].includes(l)), ['carga', 'estado']);
+    assert.deepEqual(cola(), []);
+  });
+
+  // El backoff del reintento se mide con la primera op que se manda, no con queue[0]: sin rutina, queue[0] es
+  // una carga retenida con 0 intentos, y un chat rechazado por el servidor se reintentaba cada 2 s fijos y se
+  // abandonaba a los ~14 s en vez de ~1 min (revisión 01/12).
+  async function esperasHastaAbandonar(sinRutina) {
+    const timers = [];
+    const { Outbox, llamadas, toasts } = montarCola({ sinRutina, chatOk: false, timers });
+    Outbox.load();
+    await Outbox.flush();
+    const esperas = [];
+    for (let i = 0; i < 20; i++) {
+      const t = timers.filter(x => x.ms !== 900).pop();   // 900 = el «Guardando…» lento, no un reintento
+      if (!t || toasts.includes('perdido')) break;
+      timers.length = 0;
+      esperas.push(t.ms);
+      t.fn();
+      await Outbox.flush();
+    }
+    return { esperas, llamadas, toasts };
+  }
+  casoAsync('sin rutina: un chat rechazado reintenta con backoff creciente (no 2 s fijos) y se abandona a los 8', async () => {
+    const { esperas, llamadas, toasts } = await esperasHastaAbandonar(true);
+    assert.deepEqual(esperas, [2000, 4000, 6000, 8000, 10000, 12000, 14000]);
+    assert.equal(llamadas.filter(l => l === 'chat').length, 8);
+    assert.ok(toasts.includes('perdido'));
+  });
+  casoAsync('alumno normal con el chat rechazado: el mismo backoff de siempre', async () => {
+    const { esperas, llamadas } = await esperasHastaAbandonar(false);
+    assert.deepEqual(esperas, [2000, 4000, 6000, 8000, 10000, 12000, 14000]);
+    assert.equal(llamadas.filter(l => l === 'chat').length, 8);
+  });
+
+  // El OK demorado que quedó guardado al morir la pestaña.
+  function recuperar(sinRutina) {
+    const store = { mypump_ok_demorado_tok: JSON.stringify({ ops: [COLA_VIEJA[0]] }) };
+    const encoladas = [];
+    const ctx = vm.createContext({
+      TOKEN: 'tok', DATA: { _sinRutina: sinRutina },
+      localStorage: { getItem: k => (k in store ? store[k] : null), removeItem: k => { delete store[k]; } },
+      Outbox: { enqueue: (kind) => encoladas.push(kind) },
+    });
+    vm.runInContext("const _csKeyOK = () => `mypump_ok_demorado_${TOKEN || 'anon'}`;\n" + funcion('_csRecuperarDemorado'), ctx);
+    ctx._csRecuperarDemorado();
+    return { store, encoladas };
+  }
+  caso('_csRecuperarDemorado sin rutina: no encola nada y el OK guardado sigue ahí', () => {
+    const { store, encoladas } = recuperar(true);
+    assert.deepEqual(encoladas, []);
+    assert.ok(store.mypump_ok_demorado_tok);
+  });
+  caso('_csRecuperarDemorado alumno normal: encola y limpia, como siempre', () => {
+    const { store, encoladas } = recuperar(false);
+    assert.deepEqual(encoladas, ['carga']);
+    assert.equal(store.mypump_ok_demorado_tok, undefined);
+  });
+  await Promise.all(pendientes);
+}
+
 console.log(`\n${ok} OK · ${mal} fallas`);
 if (mal) process.exit(1);
