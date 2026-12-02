@@ -124,13 +124,31 @@ caso('dias: [] con dieta publicada: su dieta, Entreno vacío', () => {
   assert.equal(r.DATA._dietaEjemplo, undefined);
   assert.equal(r._PLAN_PROBLEMAS.length, 0);
 });
-caso('rutina con días y sin dieta: su rutina y la dieta oculta (como hoy)', () => {
+caso('rutina con días y sin dieta: su rutina, la dieta oculta y Revisión sin aviso (como las apps)', () => {
   const r = armar({ rutina: RUTINA_BUENA, dieta: null });
   assert.equal(r.DATA._sinRutina, undefined);
   assert.equal(r.DATA._isDemo, false);
   assert.equal(r.RUTINA_ID, 'r1');
+  assert.equal(r.DATA.dia.id, 'd1', 'Entreno con su rutina');
   assert.equal(r.DATA._dietaOculta, 'sin-dieta');
-  assert.ok(r._PLAN_PROBLEMAS.includes('Todavía no tenés dieta publicada.'), 'con rutina, el aviso de siempre');
+  assert.equal(r.DATA._dietaEjemplo, true, 'y no se escribe contra la dieta de ejemplo');
+  // avisoPlanIncompleto (ModeloApp.swift / ModeloApp.kt) nunca suma el «no tenés dieta»: la pestaña Dieta ya lo dice.
+  assert.equal(r._PLAN_PROBLEMAS.length, 0, r._PLAN_PROBLEMAS.join(' | '));
+});
+caso('rutina con días y dieta publicada que no sirve: el aviso «incompleta» sigue', () => {
+  const r = armar({ rutina: RUTINA_BUENA, dieta: { id: 'dt9', estructura: { comidas: [] } } });
+  assert.equal(r.DATA._dietaOculta, 'incompleta');
+  assert.deepEqual([...r._PLAN_PROBLEMAS], ['Tu dieta está publicada pero incompleta.']);
+});
+caso('sin rutina y dieta publicada que no sirve: el aviso «incompleta» sigue', () => {
+  const r = armar({ rutina: { id: 'r9', estructura: { dias: [] } }, dieta: { id: 'dt9', estructura: { comidas: [] } } });
+  assert.equal(r.DATA._sinRutina, true);
+  assert.deepEqual([...r._PLAN_PROBLEMAS], ['Tu dieta está publicada pero incompleta.']);
+});
+caso('rutina con días y la dieta no llegó (sin red): sin aviso de plan, el de conexión lo da Dieta', () => {
+  const r = armar({ rutina: RUTINA_BUENA, dieta: null, dietaSinRed: true });
+  assert.equal(r.DATA._dietaOculta, 'sin-red');
+  assert.equal(r._PLAN_PROBLEMAS.length, 0);
 });
 caso('alumno normal (días y dieta): idéntico a antes', () => {
   const r = armar({ rutina: RUTINA_BUENA, dieta: DIETA_BUENA });
