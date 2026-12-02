@@ -14,18 +14,18 @@
 <meta name="apple-mobile-web-app-title" content="MyPump">
 <meta name="mobile-web-app-capable" content="yes">
 
-<link rel="stylesheet" href="/css/tokens.css?v=v77">
-<link rel="stylesheet" href="/css/gimnasio.css?v=v77">
-<link rel="stylesheet" href="/css/novedades.css?v=v77">
-<link rel="stylesheet" href="/css/fotos-inicio.css?v=v77">
-<link rel="stylesheet" href="/css/cola-b.css?v=v77">
-<link rel="stylesheet" href="/css/tecnica.css?v=v77">
-<link rel="stylesheet" href="/css/devolucion.css?v=v77">
-<link rel="stylesheet" href="/css/feedback.css?v=v77">
-<link rel="stylesheet" href="/css/estudios.css?v=v77">
-<link rel="stylesheet" href="/css/wins.css?v=v77">
-<link rel="stylesheet" href="/css/lista-previa.css?v=v77">
-<link rel="stylesheet" href="/css/presion.css?v=v77">
+<link rel="stylesheet" href="/css/tokens.css?v=v78">
+<link rel="stylesheet" href="/css/gimnasio.css?v=v78">
+<link rel="stylesheet" href="/css/novedades.css?v=v78">
+<link rel="stylesheet" href="/css/fotos-inicio.css?v=v78">
+<link rel="stylesheet" href="/css/cola-b.css?v=v78">
+<link rel="stylesheet" href="/css/tecnica.css?v=v78">
+<link rel="stylesheet" href="/css/devolucion.css?v=v78">
+<link rel="stylesheet" href="/css/feedback.css?v=v78">
+<link rel="stylesheet" href="/css/estudios.css?v=v78">
+<link rel="stylesheet" href="/css/wins.css?v=v78">
+<link rel="stylesheet" href="/css/lista-previa.css?v=v78">
+<link rel="stylesheet" href="/css/presion.css?v=v78">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--color-bg-secondary);color:var(--color-text-primary);font-family:var(--font-sans);font-size:var(--font-size-base);line-height:var(--line-height-normal);-webkit-font-smoothing:antialiased}
@@ -935,6 +935,12 @@ main{padding:var(--space-4)}
 .exer-row .delta{font-family:var(--font-num);font-size:11px;font-weight:600;color:var(--color-success);min-width:40px;text-align:right}
 .exer-row .delta.neg{color:var(--color-danger)}
 .prog-empty{padding:var(--space-8) var(--space-4);text-align:center;color:var(--color-text-muted);font-size:14px}
+/* Sin rutina o sin dieta: el ContentUnavailableView de EntrenoView y DietaView («Todavía no hay…»). */
+.sin-plan{padding:64px var(--space-4) var(--space-8);text-align:center;color:var(--color-text-muted)}
+.sin-plan .sr-ico{width:44px;height:44px;margin:0 auto 12px;color:var(--color-text-muted)}
+.sin-plan .sr-ico svg{width:100%;height:100%}
+.sin-plan h3{margin:0 0 6px;font:700 20px/1.25 var(--font-sans);color:var(--color-text-primary)}
+.sin-plan p{margin:0;font-size:15px;line-height:1.4}
 /* B5 — PR badge + skeleton de carga de Progreso */
 .pr-badge{display:inline-block;margin-left:6px;padding:1px 7px;font-size:10px;font-weight:800;border-radius:999px;background:color-mix(in oklab,var(--color-warning) 20%,var(--color-bg-primary));color:var(--color-warning);letter-spacing:.03em;vertical-align:middle}
 .sk-box{background:linear-gradient(90deg,var(--color-bg-secondary) 25%,color-mix(in oklab,var(--color-bg-secondary) 60%,var(--color-border)) 37%,var(--color-bg-secondary) 63%);background-size:400% 100%;animation:sk-shimmer 1.4s ease infinite;border-radius:var(--radius-md)}
@@ -1823,6 +1829,8 @@ body.cs-con-panel #scene-train{padding-bottom:calc(var(--cs-alto,0px) + var(--sp
 :where(html.w230) .app:has(#scene-train.is-active .hr-entreno) .hdr-row,
 :where(html.w230) .app:has(#scene-train.is-active .hr-entreno) .hdr-progress{display:none}
 :where(html.w230) .app:has(#scene-train.is-active .hr-entreno) .day-picker{padding-top:var(--space-3)}
+/* Entreno sin rutina: como EntrenoView .sinRutina, sin cabecera; arriba van directo las tarjetas. */
+:where(html.w230) .app:has(#scene-train.is-active .sin-plan) .hdr-row{display:none}
 /* Los días: el elegido con anillo verde (el negro es de la tarjeta principal); el hecho, verde suave con tilde. */
 :where(html.w230) .day-pill{min-height:48px;justify-content:center;border:2px solid transparent;background:var(--color-bg-primary);color:var(--color-text-primary);box-shadow:none}
 :where(html.w230) .day-pill .dp-n{font-size:10px;opacity:1;color:var(--apoyo)}
@@ -2230,55 +2238,55 @@ body.cs-con-panel #scene-train{padding-bottom:calc(var(--cs-alto,0px) + var(--sp
      el snapshot offline no llegaba a usarse. Con la lib adentro del binario,
      sin red la app abre igual con lo último que tenía. Para actualizarla:
      curl -sL https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2 -o public/js/vendor/supabase-js.min.js -->
-<script src="/js/vendor/supabase-js.min.js?v=v77"></script>
-<script src="/js/deeplink.js?v=v77"></script>
-<script src="/js/config.js?v=v77"></script>
-<script src="/js/fcm-flag.js?v=v77"></script>
-<script src="/js/supabase-client.js?v=v77"></script>
-<script src="/js/food-db.js?v=v77"></script>
-<script src="/js/ajustes-dieta.js?v=v77"></script>
-<script src="/js/dias-dieta.js?v=v77"></script>
-<script src="/js/codigo-barras.js?v=v77"></script>
-<script src="/js/reglas-guia.js?v=v77"></script>
-<script src="/js/guia.js?v=v77"></script>
-<script src="/js/reglas-entreno.js?v=v77"></script>
-<script src="/js/carga-simple.js?v=v77"></script>
-<script src="/js/gimnasio.js?v=v77"></script>
-<script src="/js/gimnasio-cola.js?v=v77"></script>
-<script src="/js/casa.js?v=v77"></script>
-<script src="/js/casa-ui.js?v=v77"></script>
-<script src="/js/gimnasio-ui.js?v=v77"></script>
-<script src="/js/metas.js?v=v77"></script>
-<script src="/js/fotos-inicio.js?v=v77"></script>
-<script src="/js/fotos-inicio-cola.js?v=v77"></script>
-<script src="/js/fotos-inicio-ui.js?v=v77"></script>
-<script src="/js/tecnica.js?v=v77"></script>
-<script src="/js/tecnica-cola.js?v=v77"></script>
-<script src="/js/tecnica-ui.js?v=v77"></script>
-<script src="/js/novedades-plan.js?v=v77"></script>
-<script src="/js/novedades-ui.js?v=v77"></script>
-<script src="/js/devolucion.js?v=v77"></script>
-<script src="/js/chat-adjuntos.js?v=v77"></script>
-<script src="/js/feedback.js?v=v77"></script>
-<script src="/js/feedback-ui.js?v=v77"></script>
-<script src="/js/documentos.js?v=v77"></script>
-<script src="/js/estudios.js?v=v77"></script>
-<script src="/js/controles.js?v=v77"></script>
-<script src="/js/estudios-cola.js?v=v77"></script>
-<script src="/js/estudios-ui.js?v=v77"></script>
-<script src="/js/recorrido.js?v=v77"></script>
-<script src="/js/recorrido-ui.js?v=v77"></script>
-<script src="/js/compras.js?v=v77"></script>
-<script src="/js/compras-ui.js?v=v77"></script>
-<script src="/js/wins.js?v=v77"></script>
-<script src="/js/lista-previa.js?v=v77"></script>
-<script src="/js/demo-historial.js?v=v77"></script>
-<script src="/js/presion.js?v=v77"></script>
-<script src="/js/presion-dibujos.js?v=v77"></script>
-<script src="/js/presion-cola.js?v=v77"></script>
-<script src="/js/presion-ui.js?v=v77"></script>
-<script src="/js/mi-salud.js?v=v77"></script>
-<script src="/js/donde-entreno.js?v=v77"></script>
+<script src="/js/vendor/supabase-js.min.js?v=v78"></script>
+<script src="/js/deeplink.js?v=v78"></script>
+<script src="/js/config.js?v=v78"></script>
+<script src="/js/fcm-flag.js?v=v78"></script>
+<script src="/js/supabase-client.js?v=v78"></script>
+<script src="/js/food-db.js?v=v78"></script>
+<script src="/js/ajustes-dieta.js?v=v78"></script>
+<script src="/js/dias-dieta.js?v=v78"></script>
+<script src="/js/codigo-barras.js?v=v78"></script>
+<script src="/js/reglas-guia.js?v=v78"></script>
+<script src="/js/guia.js?v=v78"></script>
+<script src="/js/reglas-entreno.js?v=v78"></script>
+<script src="/js/carga-simple.js?v=v78"></script>
+<script src="/js/gimnasio.js?v=v78"></script>
+<script src="/js/gimnasio-cola.js?v=v78"></script>
+<script src="/js/casa.js?v=v78"></script>
+<script src="/js/casa-ui.js?v=v78"></script>
+<script src="/js/gimnasio-ui.js?v=v78"></script>
+<script src="/js/metas.js?v=v78"></script>
+<script src="/js/fotos-inicio.js?v=v78"></script>
+<script src="/js/fotos-inicio-cola.js?v=v78"></script>
+<script src="/js/fotos-inicio-ui.js?v=v78"></script>
+<script src="/js/tecnica.js?v=v78"></script>
+<script src="/js/tecnica-cola.js?v=v78"></script>
+<script src="/js/tecnica-ui.js?v=v78"></script>
+<script src="/js/novedades-plan.js?v=v78"></script>
+<script src="/js/novedades-ui.js?v=v78"></script>
+<script src="/js/devolucion.js?v=v78"></script>
+<script src="/js/chat-adjuntos.js?v=v78"></script>
+<script src="/js/feedback.js?v=v78"></script>
+<script src="/js/feedback-ui.js?v=v78"></script>
+<script src="/js/documentos.js?v=v78"></script>
+<script src="/js/estudios.js?v=v78"></script>
+<script src="/js/controles.js?v=v78"></script>
+<script src="/js/estudios-cola.js?v=v78"></script>
+<script src="/js/estudios-ui.js?v=v78"></script>
+<script src="/js/recorrido.js?v=v78"></script>
+<script src="/js/recorrido-ui.js?v=v78"></script>
+<script src="/js/compras.js?v=v78"></script>
+<script src="/js/compras-ui.js?v=v78"></script>
+<script src="/js/wins.js?v=v78"></script>
+<script src="/js/lista-previa.js?v=v78"></script>
+<script src="/js/demo-historial.js?v=v78"></script>
+<script src="/js/presion.js?v=v78"></script>
+<script src="/js/presion-dibujos.js?v=v78"></script>
+<script src="/js/presion-cola.js?v=v78"></script>
+<script src="/js/presion-ui.js?v=v78"></script>
+<script src="/js/mi-salud.js?v=v78"></script>
+<script src="/js/donde-entreno.js?v=v78"></script>
 <script>
 /* Doble del servidor de presión, para ver las pantallas sin base (js/presion-prueba.js).
  * Mismas compuertas que el banco de pruebas de salud: parámetro explícito, nunca en la app nativa y SOLO en localhost. */
@@ -2286,7 +2294,7 @@ body.cs-con-panel #scene-train{padding-bottom:calc(var(--cs-alto,0px) + var(--sp
   var q = new URLSearchParams(location.search);
   var capReal = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  if (q.get('presionprueba') && !capReal && local) document.write('<script src="/js/presion-prueba.js?v=v77"><\/script>');
+  if (q.get('presionprueba') && !capReal && local) document.write('<script src="/js/presion-prueba.js?v=v78"><\/script>');
 })();
 </script>
 <script>
@@ -2309,14 +2317,14 @@ body.cs-con-panel #scene-train{padding-bottom:calc(var(--cs-alto,0px) + var(--sp
   var capReal = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   if (q.get('mockhealth') === '1' && !capReal && local) {
-    document.write('<script src="/js/salud-sintetica.js?v=v77"><\/script>');
-    document.write('<script src="/js/health-mock.js?v=v77"><\/script>');
+    document.write('<script src="/js/salud-sintetica.js?v=v78"><\/script>');
+    document.write('<script src="/js/health-mock.js?v=v78"><\/script>');
   }
 })();
 </script>
-<script src="/js/healthkit-bridge.js?v=v77"></script>
-<script src="/js/notificaciones.js?v=v77"></script>
-<script src="/js/app.js?v=v77"></script>
+<script src="/js/healthkit-bridge.js?v=v78"></script>
+<script src="/js/notificaciones.js?v=v78"></script>
+<script src="/js/app.js?v=v78"></script>
 <script>
 /* ====================================================================
    MyPump — Cliente
@@ -3462,6 +3470,19 @@ function normalizarDieta(est) {
 
   const usable = planes.some(p => p.comidas.length);
   return { usable, est: e, problemas };
+}
+
+/* Demo o cuenta sin rutina (B1, revisión del 01/12). Antes, una cuenta real cuya rutina no se podía usar (ninguna
+ * publicada, o `dias: []` del que compró solo suplementación o TRT) caía en la demo: rutina y dieta de ejemplo, banner
+ * «Modo demo», sin guía, sin Suplementación y con el chat muerto. Las apps no: la demo es solo la que se pide (?demo=1)
+ * y una cuenta sin rutina ve sus cosas y «Todavía no hay rutina». Al token inválido o ausente no se llega: init() ya
+ * mostró su pantalla de error antes.
+ *   'demo'        → ?demo=1: SAMPLE_RUTINA, escrituras apagadas.
+ *   'sin-rutina'  → cuenta real sin rutina usable: todo lo suyo, Entreno vacío.
+ *   'rutina'      → cuenta real con su rutina. */
+function modoDelPlan(esDemo, rutinaUsable) {
+  if (esDemo) return 'demo';
+  return rutinaUsable ? 'rutina' : 'sin-rutina';
 }
 
 /* Un aviso arriba de todo, una sola vez. No es para el cliente: es para que
@@ -5547,6 +5568,12 @@ function showApp() {
 /* ---- DAY HEADER ---- */
 // Actualiza el eyebrow del header de entrenamiento con "DÍA N" agnóstico al calendario.
 function updateDayHeader() {
+  if (DATA._sinRutina) {
+    // Sin rutina no hay día ni semana del plan (EntrenoView .sinRutina no muestra ninguno de los dos).
+    $('#hdrEyebrow').textContent = 'ENTRENAMIENTO'; $('#hdrTitle').textContent = 'Entreno';
+    $$('.hdr-eyebrow .week-pill, .hdr-eyebrow .dot').forEach(n => { n.hidden = true; });
+    return;
+  }
   const dias = DATA._dias || [DATA.dia];
   const num  = getDayNum(DATA.dia, dias);
   $('#hdrEyebrow').textContent = `DÍA ${num}`;
@@ -5661,6 +5688,14 @@ function _encabezadoAvance(titulo, hechos, total, completo) {
 
 function renderTrain() {
   const root = $('#scene-train');
+  // Cuenta sin rutina (modoDelPlan): el vacío de EntrenoView. Las tarjetas de arriba (Tu inicio con Mati, Mi salud,
+  // gimnasio, contrato…) las pone el envoltorio de renderTrain, igual que con rutina.
+  if (DATA._sinRutina) {
+    $('#hdrProgress').hidden = true;
+    root.innerHTML = `<div class="sin-plan"><div class="sr-ico" aria-hidden="true">${_ICO_PESA}</div>
+      <h3>Todavía no hay rutina</h3><p>Cuando Mati publique tu rutina, la vas a ver acá.</p></div>`;
+    return;
+  }
   const _w = web230();   // el sistema visual 2.3.0 va con la palanca; apagada, la pantalla de antes
   const allEx = DATA.dia.bloques.flatMap(b => b.ejercicios);
   const TERMINAL = new Set(['completo','completo_sin_datos','saltado']);
@@ -9081,7 +9116,9 @@ function _avisoDietaOculta(motivo) {
       <button class="dz-copiar-otro" data-recargar-datos>Actualizar</button>`;
   }
   if (motivo === 'incompleta') return '<div class="dz-ejemplo">Tu dieta está publicada pero incompleta. Avisale a Mati por el chat.</div>';
-  return '<div class="dz-ejemplo">Todavía no tenés dieta. Cuando Mati publique la tuya, la vas a ver acá.</div>';
+  // Como DietaView sin comidas (ContentUnavailableView): mismo título y misma frase que las apps.
+  return `<div class="sin-plan"><div class="sr-ico" aria-hidden="true">${_ICO_COMIDA.cubiertos}</div>
+    <h3>Todavía no hay plan de comidas</h3><p>Cuando Mati publique tu dieta, la vas a ver acá.</p></div>`;
 }
 
 function renderDiet() {
@@ -15351,7 +15388,7 @@ const _ICO_PESA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const _ICO_VIDEO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2.2"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>';
 function _deOn() { return !!(window.DondeEntreno && web230()); }
 function _dePartes() {
-  // Solo la demo de verdad (?demo=1): la cuenta que todavía espera su rutina (_isDemo con TOKEN) sí tiene gimnasio y técnica.
+  // Solo la demo de verdad (?demo=1). La cuenta que todavía espera su rutina (modoDelPlan «sin-rutina») sí tiene gimnasio y técnica.
   const demo = DEMO;
   return {
     g: !demo && !!(window.GimnasioUI && (window.GimnasioUI.enHub ? window.GimnasioUI.enHub() : window.GimnasioUI.entradaVisible())),
@@ -15543,7 +15580,8 @@ function setScene(scene) {
   STATE.mpAncla = _mp && scene !== 'salud' ? { s: scene, hasta: Date.now() + 8000 } : null;
   // La semana del plan es de Entreno y Dieta; en Revisión y Salud el
   // encabezado dice la semana del calendario, como la app.
-  $$('.hdr-eyebrow .week-pill, .hdr-eyebrow .dot').forEach(n => { n.hidden = !(scene === 'train' || scene === 'diet'); });
+  // Sin rutina no hay semana del plan que mostrar.
+  $$('.hdr-eyebrow .week-pill, .hdr-eyebrow .dot').forEach(n => { n.hidden = !(scene === 'train' || scene === 'diet') || !!(DATA && DATA._sinRutina); });
   { const md = document.getElementById('misDatosBtn'); if (md) md.hidden = scene !== 'revision' || !!(DATA && DATA._isDemo); }
 
   const dp = $('#dayPicker');
@@ -15552,7 +15590,7 @@ function setScene(scene) {
   if (scene === 'train') {
     updateDayHeader();
     if (dp) dp.hidden = (DATA._dias || []).length <= 1;
-    if (hp) hp.hidden = false;
+    if (hp) hp.hidden = !!DATA._sinRutina;
   } else if (scene === 'diet') {
     $('#hdrEyebrow').textContent = 'DIETA · HOY';
     $('#hdrTitle').textContent = 'Dieta';
@@ -15963,8 +16001,10 @@ async function init() {
   // nada. `rutina.estructura.dias` sola no alcanza como guarda: un array vacío
   // es truthy, así que `dias: []` entraba acá y reventaba en getSuggestedDay.
   const _nr = normalizarRutina(rutina && rutina.estructura);
-  _PLAN_PROBLEMAS = _nr.problemas;
-  if (rutina && rutina.estructura && _nr.usable) {
+  const _modo = modoDelPlan(DEMO, !!(rutina && rutina.estructura && _nr.usable));
+  // Sin rutina no es un plan roto: es el alta que todavía espera su rutina (o el que compró solo suplementación).
+  _PLAN_PROBLEMAS = _modo === 'sin-rutina' ? [] : _nr.problemas;
+  if (_modo === 'rutina') {
     RUTINA_ID = rutina.id;
     const est = _nr.est;
     const dia = getSuggestedDay(est.dias, rutina.id);
@@ -15988,8 +16028,22 @@ async function init() {
       _isDemo: false,
     };
     persistLastDay(dia.id, rutina.id); // persiste el día sugerido como punto de partida
+  } else if (_modo === 'sin-rutina') {
+    // Cuenta real sin rutina usable (ninguna publicada, o `dias: []` del que compró solo suplementación): como las apps
+    // (EntrenoView .sinRutina), nada de demo. La guía, la suplementación, el chat, Revisión y la dieta son los suyos;
+    // Entreno muestra sus tarjetas y «Todavía no hay rutina». El día vacío de relleno solo está para que lo que lee
+    // DATA.dia / DATA.rutina no se caiga: sin RUTINA_ID no sale ninguna escritura de entreno.
+    DATA = {
+      cliente: { nombre: info.nombre, perfil: info.perfil, objetivo: normObjetivo(_nr.est.perfil && _nr.est.perfil.objetivo) },
+      rutina: { nombre_plan: '', split: '', semana_actual: 1, semanas_total: 1, semana_offset: 0, tiene_siguiente: false, mensajes_semana: [] },
+      dia: { id: 'sin-rutina', nombre: '', bloques: [] },
+      historico_por_ejercicio: {},
+      _dias: [],
+      _isDemo: false,
+      _sinRutina: true,
+    };
   } else {
-    // Demo fallback
+    // La demo de verdad (?demo=1): rutina de ejemplo y todas las escrituras apagadas.
     const dia = getSuggestedDay(SAMPLE_RUTINA.dias, 'demo');
     DATA = {
       cliente: { nombre: info.nombre, perfil: info.perfil, objetivo: 'volumen' },
@@ -16021,9 +16075,11 @@ async function init() {
     // F3: una cuenta real no ve el ejemplo (renderDiet muestra un aviso). Si la
     // dieta no llegó por un corte, el aviso es de conexión y no de «sin dieta».
     if (DATA && !DATA._isDemo) DATA._dietaOculta = _dietaSinRed ? 'sin-red' : (dieta ? 'incompleta' : 'sin-dieta');
+    // Sin rutina y sin dieta (el que compró solo suplementación) no es un plan roto: sin aviso de error en Revisión, como
+    // las apps (avisoPlanIncompleto nunca suma el «no tenés dieta»); la pestaña Dieta ya lo dice.
     if (!(DATA && DATA._isDemo)) {
       _PLAN_PROBLEMAS = _PLAN_PROBLEMAS.concat(
-        _dietaSinRed ? [] : dieta ? ['Tu dieta está publicada pero incompleta.'] : ['Todavía no tenés dieta publicada.']);
+        _dietaSinRed ? [] : dieta ? ['Tu dieta está publicada pero incompleta.'] : DATA._sinRutina ? [] : ['Todavía no tenés dieta publicada.']);
     }
   }
 
@@ -16093,8 +16149,6 @@ async function init() {
   aplicarPendientesEntreno();
   if (window.PresionPrueba) _prePalanca(null);
   else if (!(DATA && DATA._isDemo)) leerPalancaWeb230().catch(() => {}).finally(() => _novResolver(null));
-  // Sin rutina publicada (cuenta real con el plan de ejemplo): la tarjeta del gimnasio y los estudios también van, como en la app.
-  else if (TOKEN && !DEMO) window.mypumpDB.gimnasioRpc('mypump_get_app_config', {}).then((r) => { const c = r.ok ? r.data : null; _gimPalanca(c); _metasPalanca(c); _elegirHorarioPalanca(c); _estPalanca(c); _fiPalanca(c); _winsPalanca(c); _listaPalanca(c); }).catch(() => {});
 
   // Update header initial state (con offset de macrociclo: "SEM 13/24")
   const _wOff = DATA.rutina.semana_offset || 0;
