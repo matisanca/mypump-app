@@ -116,8 +116,10 @@ struct TarjetaCarga: View {
             Image(systemName: icono)
         }
         .buttonStyle(BotonCircularCarga(lado: 56, tamañoIcono: 20))
-        .foregroundStyle(s.carga == nil ? Color.secondary : Color.primary)
-        .disabled(s.carga == nil)
+        // Hotfix 2.3.4: sin carga (primera vez o un sustituto sin historial) andan igual; el + arranca desde 0
+        // (`moverCarga`). Solo se apagan mientras el historial está en camino.
+        .foregroundStyle(s.puedeMoverCarga ? Color.primary : Color.secondary)
+        .disabled(!s.puedeMoverCarga)
         .accessibilityLabel(etiqueta)
         .accessibilityIdentifier(id)
     }
@@ -128,9 +130,11 @@ struct TarjetaCarga: View {
     private func campoCarga(_ s: CargaSimple) -> some View {
         let base: CGFloat = textoCarga.count >= 5 ? 40 : textoCarga.count == 4 ? 44 : 46
         let fuente = Archivo.fija(EscalaCarga.tamaño(base, cien: cien), peso: 900)
+        // Hotfix 2.3.4: sin peso y sin historial dice «Escribí el peso» (antes una raya que nadie veía que se tocaba).
+        let invitar = s.pideElPeso && textoCarga.isEmpty && !enCarga
         return HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(textoCarga.isEmpty ? "—" : textoCarga)
-                .font(fuente)
+            Text(invitar ? Self.escribiElPeso : textoCarga.isEmpty ? "—" : textoCarga)
+                .font(invitar ? Archivo.fuente(22, peso: 800, relativoA: .title3) : fuente)
                 .lineLimit(1)
                 .fixedSize()
                 .foregroundStyle(encendido ? Color.marcaTexto : Color.primary)
@@ -138,6 +142,7 @@ struct TarjetaCarga: View {
                 .contentTransition(.numericText())
                 .animation(.snappy(duration: 0.24), value: textoCarga)
                 .opacity(enCarga && !textoCarga.isEmpty ? 0 : 1)
+                .frame(minHeight: invitar ? 44 : nil)
                 .padding(.trailing, enCarga ? 10 : 0)
                 .accessibilityHidden(true)
                 .overlay(alignment: .leading) {
@@ -148,6 +153,7 @@ struct TarjetaCarga: View {
                         .tint(Color.marca)
                         .focused($enCarga)
                         .accessibilityLabel("Carga en kilos")
+                        .accessibilityValue(textoCarga.isEmpty && s.pideElPeso ? Self.escribiElPeso : textoCarga)
                         .accessibilityIdentifier("carga-valor")
                         .onChange(of: textoCarga) { _, t in
                             guard enCarga else { return }
@@ -158,10 +164,12 @@ struct TarjetaCarga: View {
                             if ahora { KgTexto.seleccionarTodo() } else { textoCarga = KgTexto.de(motor.cargaSimple(lugar)?.carga) }
                         }
                 }
-            Text("kg").font(Archivo.fuente(20, peso: 700, relativoA: .headline)).foregroundStyle(.secondary)
+            if !invitar { Text("kg").font(Archivo.fuente(20, peso: 700, relativoA: .headline)).foregroundStyle(.secondary) }
         }
         .frame(minHeight: 52)
     }
+
+    static let escribiElPeso = "Escribí el peso"
 
     private func subir() {
         motor.cambiarCarga(lugar) { $0.aceptarAumento() }

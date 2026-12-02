@@ -19,6 +19,14 @@ import MyPumpModelos
 
 /// Funciones puras de la sustitución: normalizar, resolver un nombre por reglas, traducir y ordenar.
 public enum SustitucionEjercicios {
+    /// Hotfix 2.3.4 (Mati, 01/12): ejercicios tras nuca que ya no se ofrecen al sustituir. Siguen en el catálogo (el del
+    /// servidor los trae igual), así que se resuelven como siempre y quien ya eligió uno lo sigue viendo: la sustitución
+    /// guarda su nombre, sus fotos y su equipo. Solo dejan de poder elegirse. «Press» de Chain_Press y de
+    /// Seated_Triceps_Press NO va acá.
+    public static let fueraDelBuscador: Set<String> = [
+        "Neck_Press", "Push_Press_-_Behind_the_Neck", "Standing_Barbell_Press_Behind_Neck", "Wide-Grip_Pulldown_Behind_The_Neck",
+    ]
+
     /// `_norm`: minúsculas, sin las tildes que lista, sin paréntesis, sin el sufijo `-d1-0` del id, solo alfanumérico y
     /// espacios colapsados. Es la del RPC `mypump_match_ejercicio_por_nombre`; NO es `claveEjercicio` (esa usa NFD).
     public static func normalizar(_ s: String?) -> String {
@@ -500,12 +508,14 @@ public struct CatalogoEjercicios: Sendable {
     public func resolver(_ ex: Ejercicio) -> EntradaCatalogoEjercicio? { resolver(ReferenciaEjercicio(ex)) }
 
     /// `findSubstitutes`: mismo patrón y mismo músculo, otro equipo primero, alfabético, sin repetir nombre+equipo, 30.
-    public func sustitutos(_ r: ReferenciaEjercicio) -> [SustitutoEjercicio] {
+    /// `excluir`: slugs que no se ofrecen (`SustitucionEjercicios.fueraDelBuscador`). Salen antes de quitar los nombres
+    /// repetidos, así otra fila con el mismo nombre y equipo (el jalón al pecho de siempre) ocupa su lugar. Vacío = la web.
+    public func sustitutos(_ r: ReferenciaEjercicio, excluir: Set<String> = []) -> [SustitutoEjercicio] {
         guard let original = resolver(r), let patron = verdadero(original.patronMovimiento) else { return [] }
         let candidatos = entradas
             .filter {
                 igualJS($0.patronMovimiento, patron) && igualJS($0.primaryMuscle, original.primaryMuscle)
-                    && !igualJS($0.slugEn, original.slugEn)
+                    && !igualJS($0.slugEn, original.slugEn) && !excluir.contains($0.slugEn ?? "")
             }
             .map { SustitutoEjercicio($0, mismoEquipo: igualJS($0.equipment, original.equipment)) }
         // El sort de JS es estable: lo que empata queda en el orden del catálogo.
@@ -527,16 +537,16 @@ public struct CatalogoEjercicios: Sendable {
     /// un patrón de ESE músculo (el de la mayoría de sus filas: así los encogimientos mal cargados como espalda media no
     /// aparecen para un remo), sin nombres que no se tradujeron ni el «Press» suelto, ni el nombre de otro ejercicio
     /// (`nombreDeOtroEjercicio`), otro equipo primero, alfabético, sin repetir nombre+equipo, 30.
-    public func otrosDelMismoMusculo(_ r: ReferenciaEjercicio) -> [SustitutoEjercicio] {
+    public func otrosDelMismoMusculo(_ r: ReferenciaEjercicio, excluir: Set<String> = []) -> [SustitutoEjercicio] {
         guard let original = resolver(r), let patron = verdadero(original.patronMovimiento),
               verdadero(original.primaryMuscle) != nil else { return [] }
-        let deArriba = Set(sustitutos(r).map { [ClaveJS($0.nombre), ClaveJS($0.equipo)] })
+        let deArriba = Set(sustitutos(r, excluir: excluir).map { [ClaveJS($0.nombre), ClaveJS($0.equipo)] })
         let propio = [ClaveJS(SustitucionEjercicios.castellano(original)), ClaveJS(SustitucionEjercicios.etiquetaEquipo(original))]
         let candidatos = entradas
             .filter {
                 igualJS($0.primaryMuscle, original.primaryMuscle) && verdadero($0.patronMovimiento) != nil
                     && !igualJS($0.patronMovimiento, patron) && !igualJS($0.slugEn, original.slugEn)
-                    && igualJS(musculo(dePatron: $0.patronMovimiento), original.primaryMuscle)
+                    && igualJS(musculo(dePatron: $0.patronMovimiento), original.primaryMuscle) && !excluir.contains($0.slugEn ?? "")
             }
             .map { SustitutoEjercicio($0, mismoEquipo: igualJS($0.equipment, original.equipment)) }
             .filter { s in
@@ -557,10 +567,10 @@ public struct CatalogoEjercicios: Sendable {
     }
 
     /// Los otros del mismo músculo para la tarjeta, resueltos sobre el original (como `sustitutos(de:)`).
-    public func otrosDelMismoMusculo(de ef: EjercicioEfectivo) -> [SustitutoEjercicio] {
+    public func otrosDelMismoMusculo(de ef: EjercicioEfectivo, excluir: Set<String> = []) -> [SustitutoEjercicio] {
         let tipo = ReglasEjercicio.tipoNormalizado(ef.ejercicio.tipo)
         if tipo == "calentamiento" || tipo == "cardio" || Self.esCardio(ef) { return [] }
-        return otrosDelMismoMusculo(referenciaDeLasListas(ef))
+        return otrosDelMismoMusculo(referenciaDeLasListas(ef), excluir: excluir)
     }
 
     /// `getEffectiveEx(ex)` con `STATE.exerciseSwaps[ex.id]` = `sustitucion`.
@@ -583,11 +593,11 @@ public struct CatalogoEjercicios: Sendable {
     }
 
     /// `exGetSubs`: los sustitutos que ofrece la tarjeta, resueltos sobre el original. Ni calentamiento ni cardio.
-    public func sustitutos(de ef: EjercicioEfectivo) -> [SustitutoEjercicio] {
+    public func sustitutos(de ef: EjercicioEfectivo, excluir: Set<String> = []) -> [SustitutoEjercicio] {
         if Self.esCardio(ef) { return sustitutosDeCardio(ef) }
         let tipo = ReglasEjercicio.tipoNormalizado(ef.ejercicio.tipo)
         if tipo == "calentamiento" || tipo == "cardio" { return [] }
-        return sustitutos(referenciaDeLasListas(ef))
+        return sustitutos(referenciaDeLasListas(ef), excluir: excluir)
     }
 
     /// Las máquinas de cardio que se ofrecen entre sí, con su nombre en castellano (el catálogo no las traduce y las

@@ -34,6 +34,7 @@ extension DiaEnCurso {
                                 estado: estado, yaAumentadoEstaSemana: aumentosSemana.contains(claveAumento(id)),
                                 reservaClinica: c.reservaClinica)
             s.varianteActual = variantesVisibles(id) == nil ? nil : JS.verdadero(e.variante)
+            s.historialListo = historial[id] != nil
             for i in s.series.indices where i < e.series.count && !esDelEjercicioActual(id, e.series[i]) { s.series[i].ajena = true }
             return s
         }

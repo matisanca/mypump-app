@@ -199,6 +199,10 @@ public struct CargaSimple: Equatable, Sendable {
     public var varianteActual: String?
     /// Cambió la carga después del último OK: recién ahí tiene sentido ofrecer corregir las hechas.
     public private(set) var cargaCambioDesdeOK = false
+    /// Hotfix 2.3.4 (01/12, «Elegí la carga» gris sin historial): ya llegó la respuesta del historial, aunque venga vacía.
+    /// Mientras no, sin carga el + no arranca desde 0: el historial puede traer la de la vez pasada y una carga puesta antes
+    /// la taparía, porque `DiaEnCurso.cargaSimple` solo rescata una carga vacía. Lo pone el día.
+    public var historialListo = true
 
     /// `seriesLocales`: las del día (hechas y por hacer), que mandan sobre la cantidad; `estado`: lo guardado. Sin estado, la
     /// base sale de `ultimaVez` y `yaAumentadoEstaSemana` (el mismo ejercicio en otro día de la semana ya aceptó o rechazó)
@@ -334,9 +338,19 @@ public struct CargaSimple: Equatable, Sendable {
         for i in series.indices where !series[i].confirmada { series[i].kg = kg }
     }
 
+    /// Sin peso conocido y con el historial ya respondido (primera vez, o un sustituto sin historial): el kilo dice
+    /// «Escribí el peso» y el + arranca desde 0.
+    public var pideElPeso: Bool { !sinKg && carga == nil && historialListo }
+    /// El + y el − de la carga andan: hay carga, o ya se sabe que no hay historial.
+    public var puedeMoverCarga: Bool { !sinKg && (carga != nil || historialListo) }
+    /// Lo mismo para el peso de una serie, con «Mismo peso» destildado.
+    public func puedeMoverKg(_ i: Int) -> Bool { !sinKg && series.indices.contains(i) && (series[i].kg != nil || historialListo) }
+
+    /// Hotfix 2.3.4: sin carga (sin historial o un sustituto nuevo) el + arranca desde 0 con el paso del equipo (2,5 en
+    /// barra, 5 en máquina, 1 en mancuerna). El − desde la nada no inventa un 0. Con el historial en camino, nada.
     public mutating func moverCarga(_ pasos: Int) {
-        guard let c = carga else { return }
-        fijarCarga(AumentoCarga.mover(c, pasos: pasos, equipo: equipo))
+        guard carga != nil || (pasos > 0 && historialListo) else { return }
+        fijarCarga(AumentoCarga.mover(carga ?? 0, pasos: pasos, equipo: equipo))
     }
 
     /// La corrección de «me olvidé de cambiarla antes de empezar»: pasa las hechas a la carga actual. Devuelve cuáles.
@@ -390,9 +404,10 @@ public struct CargaSimple: Equatable, Sendable {
         series[i].kg = kg
     }
 
+    /// Como `moverCarga`: sin peso, el + arranca desde 0 (con el historial ya respondido).
     public mutating func moverKg(_ i: Int, pasos: Int) {
-        guard series.indices.contains(i), let k = series[i].kg else { return }
-        fijarKg(i, AumentoCarga.mover(k, pasos: pasos, equipo: equipo))
+        guard series.indices.contains(i), series[i].kg != nil || (pasos > 0 && historialListo) else { return }
+        fijarKg(i, AumentoCarga.mover(series[i].kg ?? 0, pasos: pasos, equipo: equipo))
     }
 
     // MARK: Reps

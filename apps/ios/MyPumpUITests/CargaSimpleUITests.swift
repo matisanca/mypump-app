@@ -364,4 +364,124 @@ final class CargaSimpleUITests: XCTestCase {
         let conRIR = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'RIR' OR label CONTAINS 'en reserva'"))
         XCTAssertEqual(conRIR.count, 0, "Quedó RIR en pantalla")
     }
+
+    // MARK: Hotfix 2.3.4 (01/12): «Elegí la carga» gris sin historial y tras nuca fuera del buscador
+
+    /// Sin historial (primera vez): «Escribí el peso», el + arranca desde 0, y lo escrito se registra.
+    func testHotfixSinHistorialElMasArrancaYSeGuarda() {
+        lanzar(historial: false, extra: ["-demoHistorial", "NO"])
+        XCTAssertTrue(app.cargaValor.waitForExistence(timeout: 10))
+        app.traerArribaDelPanel(app.cargaValor)
+        XCTAssertEqual(app.cargaValor.value as? String, "Escribí el peso")
+        XCTAssertFalse(app.okSerie.isEnabled, "Sin peso el OK sigue apagado")
+        foto("hotfix-ios-1-sin-historial")
+        XCTAssertTrue(app.buttons["carga-mas"].isEnabled && app.buttons["carga-menos"].isEnabled, "Sin historial el + y el − tienen que andar")
+        app.buttons["carga-menos"].tap()
+        XCTAssertEqual(app.cargaValor.value as? String, "Escribí el peso", "El − desde la nada no inventa un 0")
+        app.buttons["carga-mas"].tap()
+        let primero = app.cargaValor.value as? String ?? ""
+        XCTAssertTrue(["1", "2,5", "5"].contains(primero), "El primer + da el paso del equipo: \(primero)")
+        XCTAssertTrue(app.okSerie.isEnabled, "Con peso el OK se prende")
+        foto("hotfix-ios-2-primer-mas")
+        app.fijarCarga("42.5")
+        XCTAssertEqual(app.cargaValor.value as? String, "42,5")
+        app.darOK()
+        espera("label CONTAINS 'hecha'", app.filaSerie(1))
+        XCTAssertTrue(etiqueta(1).contains("42,5 kilos"), etiqueta(1))
+        foto("hotfix-ios-3-guardada")
+    }
+
+    /// Pregunta del 01/12: tocar donde va el peso (en la 2.3.3, la raya) y escribir deja cargar la serie.
+    func testHotfixTocarElPesoYEscribirloLoGuarda() {
+        lanzar(historial: false, extra: ["-demoHistorial", "NO"])
+        XCTAssertTrue(app.cargaValor.waitForExistence(timeout: 10))
+        app.traerArribaDelPanel(app.cargaValor)
+        foto("raya-1-antes")
+        app.fijarCarga("40")
+        XCTAssertTrue(app.okSerie.isEnabled, "Escrito el peso, el OK tiene que prenderse")
+        foto("raya-2-escrito")
+        app.darOK()
+        espera("label CONTAINS 'hecha'", app.filaSerie(1))
+        XCTAssertTrue(etiqueta(1).contains("40 kilos"), etiqueta(1))
+        foto("raya-3-guardada")
+    }
+
+    /// Un sustituto sin historial (la demo trae historial del de la rutina, no del sustituto): lo mismo que la primera vez.
+    func testHotfixSustitutoSinHistorialDejaElegirLaCarga() {
+        lanzar(historial: false)
+        XCTAssertTrue(app.cargaValor.waitForExistence(timeout: 10))
+        let sustituir = app.buttons["Sustituir"].firstMatch
+        for _ in 0..<8 where !sustituir.exists { app.swipeUp(velocity: .slow) }
+        app.traerArribaDelPanel(sustituir)
+        RunLoop.current.run(until: Date().addingTimeInterval(0.8))
+        sustituir.tap()
+        let hoja = app.navigationBars["Sustituir ejercicio"]
+        XCTAssertTrue(hoja.waitForExistence(timeout: 5), "No abrió la hoja de sustituir")
+        let variante = app.buttons.matching(identifier: "variante").firstMatch
+        XCTAssertTrue(variante.waitForExistence(timeout: 5), "Sin variantes")
+        variante.tap()
+        foto("hotfix-ios-4-sustituto-elegido")
+        hoja.buttons["Sustituir"].tap()
+        XCTAssertTrue(hoja.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.cargaValor.waitForExistence(timeout: 10))
+        app.traerArribaDelPanel(app.cargaValor)
+        let vacio = NSPredicate(format: "value == 'Escribí el peso'")
+        XCTAssertEqual(XCTWaiter.wait(for: [expectation(for: vacio, evaluatedWith: app.cargaValor)], timeout: 8), .completed,
+                       "El sustituto sin historial: \(app.cargaValor.value ?? "")")
+        foto("hotfix-ios-5-sustituto-sin-historial")
+        XCTAssertTrue(app.buttons["carga-mas"].isEnabled, "El + del sustituto sin historial tiene que andar")
+        app.buttons["carga-mas"].tap()
+        XCTAssertTrue(app.okSerie.isEnabled)
+        app.fijarCarga("30")
+        app.darOK()
+        espera("label CONTAINS 'hecha'", app.filaSerie(1))
+        XCTAssertTrue(etiqueta(1).contains("30 kilos"), etiqueta(1))
+        foto("hotfix-ios-6-sustituto-guardado")
+    }
+
+    /// El buscador de «Sustituir» del día 2 de la demo. En el press banca, «Press · Barra» (Neck_Press, el único con ese
+    /// nombre en el pecho) ya no está y «Press · Otro» (Chain_Press) sí. En el press militar, «Press con barra · Barra»
+    /// (Standing_Barbell_Press_Behind_Neck, el único con ese nombre) ya no está.
+    func testHotfixBuscadorSinTrasNuca() {
+        func etiquetasAlBuscar(_ ejercicio: String, _ q: String, foto nombre: String) -> [String] {
+            app.terminate()
+            app = XCUIApplication()
+            app.launchArguments = ["-entrar", "demo", "-sinOnboarding", "YES", "-pestana", "entreno", "-descanso", "no"]
+            app.launch()
+            let dia2 = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Día 2'")).firstMatch
+            XCTAssertTrue(dia2.waitForExistence(timeout: 20), "No está el día 2 de la demo")
+            dia2.tap()
+            let fila = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'fila-ejercicio' AND label CONTAINS[c] %@", ejercicio)).firstMatch
+            for _ in 0..<8 where !(fila.exists && fila.isHittable) { app.swipeUp(velocity: .slow) }
+            XCTAssertTrue(fila.exists, "No está \(ejercicio) en el día 2")
+            fila.tap()
+            let sustituir = app.buttons["Sustituir"].firstMatch
+            XCTAssertTrue(sustituir.waitForExistence(timeout: 10))
+            RunLoop.current.run(until: Date().addingTimeInterval(1))
+            for _ in 0..<8 where !sustituir.isHittable { app.swipeUp(velocity: .slow) }
+            app.traerArribaDelPanel(sustituir)
+            RunLoop.current.run(until: Date().addingTimeInterval(0.8))
+            sustituir.tap()
+            let hoja = app.navigationBars["Sustituir ejercicio"]
+            XCTAssertTrue(hoja.waitForExistence(timeout: 5), "No abrió la hoja de sustituir")
+            let buscar = app.searchFields.firstMatch
+            XCTAssertTrue(buscar.waitForExistence(timeout: 5))
+            buscar.tap()
+            buscar.typeText(q)
+            RunLoop.current.run(until: Date().addingTimeInterval(1))
+            let filas = app.buttons.matching(NSPredicate(format: "identifier == 'variante' OR identifier == 'otro-ejercicio'"))
+            let etiquetas = (0..<filas.count).map { filas.element(boundBy: $0).label }
+            foto(nombre)
+            return etiquetas
+        }
+        let banca = etiquetasAlBuscar("Press banca", "press", foto: "hotfix-ios-7-buscador-banca")
+        XCTAssertFalse(banca.isEmpty, "Sin resultados para press en el press banca")
+        XCTAssertFalse(banca.contains { $0.hasPrefix("Press, Barra") }, "Neck_Press sigue: \(banca)")
+        XCTAssertTrue(banca.contains { $0.hasPrefix("Press, Otro") }, "Falta «Press» de Chain_Press: \(banca)")
+        let militar = etiquetasAlBuscar("Press militar", "press", foto: "hotfix-ios-8-buscador-militar")
+        XCTAssertFalse(militar.isEmpty, "Sin resultados para press en el press militar")
+        XCTAssertFalse(militar.contains { $0.hasPrefix("Press con barra, Barra") }, "Standing_Barbell_Press_Behind_Neck sigue: \(militar)")
+        print("HOTFIX banca: \(banca)")
+        print("HOTFIX militar: \(militar)")
+    }
 }

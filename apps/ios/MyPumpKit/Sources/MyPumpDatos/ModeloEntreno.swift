@@ -373,7 +373,8 @@ public final class ModeloEntreno {
             // El cardio va por tiempo: sin última vez ni récord aunque haya cargas viejas en su clave (4-nov).
             record: ReglasEjercicio.esCardio(ef.ejercicio) ? nil : dia.record(lugar),
             ultimaVez: ReglasEjercicio.esCardio(ef.ejercicio) ? nil : dia.ultimaVez(lugar, ahora: reloj()),
-            puedeSustituir: !catalogo.sustitutos(de: ef).isEmpty || !catalogo.otrosDelMismoMusculo(de: ef).isEmpty,
+            puedeSustituir: !catalogo.sustitutos(de: ef, excluir: SustitucionEjercicios.fueraDelBuscador).isEmpty
+                || !catalogo.otrosDelMismoMusculo(de: ef, excluir: SustitucionEjercicios.fueraDelBuscador).isEmpty,
             descanso: TiempoEntreno.fmtTiempo(Double(dia.descanso(lugar))),
             descansoSegundos: dia.descanso(lugar), descansoPlan: plan.descansoSegundos ?? NormalizacionRutina.descansoPorDefecto,
             descansoPropio: dia.tieneDescansoPropio(lugar),
@@ -1179,13 +1180,13 @@ public final class ModeloEntreno {
     /// Los sustitutos del lugar (mismo patrón y músculo, otro equipo primero, 30), filtrados por la búsqueda del modal.
     public func sustitutos(_ lugar: String, busqueda: String = "") -> [SustitutoEjercicio] {
         guard let ex = dia.ejercicio(lugar) else { return [] }
-        return SustitucionesEntreno.filtrar(catalogo.sustitutos(de: efectivo(ex)), busqueda)
+        return SustitucionesEntreno.filtrar(catalogo.sustitutos(de: efectivo(ex), excluir: SustitucionEjercicios.fueraDelBuscador), busqueda)
     }
 
     /// Los otros ejercicios del mismo músculo, con otro movimiento (la sección de abajo de «Sustituir»; Mati, 20-oct).
     public func otrosDelMismoMusculo(_ lugar: String, busqueda: String = "") -> [SustitutoEjercicio] {
         guard let ex = dia.ejercicio(lugar) else { return [] }
-        return SustitucionesEntreno.filtrar(catalogo.otrosDelMismoMusculo(de: efectivo(ex)), busqueda)
+        return SustitucionesEntreno.filtrar(catalogo.otrosDelMismoMusculo(de: efectivo(ex), excluir: SustitucionEjercicios.fueraDelBuscador), busqueda)
     }
 
     /// El sustituto elegido en la hoja, buscado por su clave en las listas de AHORA (con el catálogo que haya llegado
