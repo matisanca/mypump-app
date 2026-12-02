@@ -168,12 +168,12 @@ private fun BloqueCarga(motor: ModeloEntreno, lugar: String, s: CargaSimple) {
         if (s.mismoPeso) {
             val botones: @Composable () -> Unit = {
                 Row(horizontalArrangement = Arrangement.spacedBy(Espacio.xs + 2.dp)) {
-                    BotonCircularCarga(Iconos.Menos, "Bajar la carga", "carga-menos", lado = 56.dp, tamanoIcono = 22.dp, habilitado = s.carga != null) {
+                    BotonCircularCarga(Iconos.Menos, "Bajar la carga", "carga-menos", lado = 56.dp, tamanoIcono = 22.dp, habilitado = s.puedeMoverCarga) {
                         foco.clearFocus()
                         motor.cambiarCarga(lugar) { it.moverCarga(-1) }
                         haptico.performHapticFeedback(HapticFeedbackType.SegmentTick)
                     }
-                    BotonCircularCarga(Iconos.Mas, "Subir la carga", "carga-mas", lado = 56.dp, tamanoIcono = 22.dp, habilitado = s.carga != null) {
+                    BotonCircularCarga(Iconos.Mas, "Subir la carga", "carga-mas", lado = 56.dp, tamanoIcono = 22.dp, habilitado = s.puedeMoverCarga) {
                         foco.clearFocus()
                         motor.cambiarCarga(lugar) { it.moverCarga(1) }
                         haptico.performHapticFeedback(HapticFeedbackType.SegmentTick)
@@ -311,14 +311,26 @@ private fun CampoCarga(motor: ModeloEntreno, lugar: String, s: CargaSimple, ence
             alCambiar = { t -> motor.cambiarCarga(lugar) { it.fijarCarga(KgTexto.numero(t)) } },
             estilo = estilo.copy(color = color),
             modifier = Modifier.width(IntrinsicSize.Min).widthIn(min = 56.dp).testTag("carga-valor"),   // con lugar para la raya si no hay carga
-        ) { _, campo ->
+        ) { enfocado, campo ->
             Box(contentAlignment = Alignment.CenterStart) {
-                if (s.carga == null) Text("—", style = estilo, color = c.textoTerciario, modifier = Modifier.clearAndSetSemantics {})
+                // Hotfix 2.3.4: sin peso y sin historial dice «Escribí el peso» (antes una raya que nadie veía que se tocaba).
+                if (s.carga == null && s.pideElPeso && !enfocado) {
+                    Text(
+                        ESCRIBI_EL_PESO,
+                        style = TextStyle(fontFamily = Archivo, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp),
+                        color = c.textoSecundario,
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.padding(bottom = 10.dp).testTag("carga-escribi-el-peso"),
+                    )
+                } else if (s.carga == null) {
+                    Text("—", style = estilo, color = c.textoTerciario, modifier = Modifier.clearAndSetSemantics {})
+                }
                 campo()
             }
         }
         Spacer(Modifier.width(6.dp))
-        Text("kg", style = Numeros.chico.copy(fontSize = 20.sp), color = c.textoSecundario, maxLines = 1, softWrap = false, modifier = Modifier.padding(bottom = 8.dp).clearAndSetSemantics {})
+        if (!s.pideElPeso) Text("kg", style = Numeros.chico.copy(fontSize = 20.sp), color = c.textoSecundario, maxLines = 1, softWrap = false, modifier = Modifier.padding(bottom = 8.dp).clearAndSetSemantics {})
     }
 }
 
@@ -600,3 +612,5 @@ private fun KgPorSerie(motor: ModeloEntreno, lugar: String, i: Int, s: CargaSimp
         BotonCircularCarga(Iconos.Mas, "Subir el peso de la serie ${i + 1}", "kg-mas-${i + 1}", lado = 44.dp, tamanoIcono = 18.dp) { motor.cambiarCarga(lugar) { it.moverKg(i, 1) } }
     }
 }
+
+internal const val ESCRIBI_EL_PESO = "Escribí el peso"

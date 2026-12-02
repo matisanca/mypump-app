@@ -43,6 +43,7 @@ fun DiaEnCurso.cargaSimple(id: String, c: ContextoCarga): CargaSimple? {
     ).also { s ->
         s.varianteActual = if (variantesVisibles(id) == null) null else Js.verdadero(e.variante)
         s.marcarAjenas(e.series.indices.filter { !esDelEjercicioActual(id, e.series[it]) }.toSet())
+        s.historialListo = historial[id] != null
     }
 
     // La carga guardada de otro ejercicio (sustituido acá, en otro teléfono o republicado) no vale para este.

@@ -47,6 +47,7 @@ import com.pumpteam.mypump.reglas.ReservaClinica
 import com.pumpteam.mypump.reglas.ResumenDia
 import com.pumpteam.mypump.reglas.SemanaEntreno
 import com.pumpteam.mypump.reglas.SemanticaJs
+import com.pumpteam.mypump.reglas.SustitucionEjercicios
 import com.pumpteam.mypump.reglas.SustitucionesEntreno
 import com.pumpteam.mypump.reglas.SustitutoEjercicio
 import com.pumpteam.mypump.reglas.TextosEntreno
@@ -506,7 +507,8 @@ class ModeloEntreno(
             // El cardio va por tiempo: sin última vez ni récord aunque haya cargas viejas en su clave (4-nov).
             record = if (ReglasEjercicio.esCardio(ef.ejercicio)) null else d.record(lugar),
             ultimaVez = if (ReglasEjercicio.esCardio(ef.ejercicio)) null else d.ultimaVez(lugar, reloj()),
-            puedeSustituir = _catalogo.value.sustitutos(ef).isNotEmpty() || _catalogo.value.otrosDelMismoMusculo(ef).isNotEmpty(),
+            puedeSustituir = _catalogo.value.sustitutos(ef, SustitucionEjercicios.fueraDelBuscador).isNotEmpty() ||
+                _catalogo.value.otrosDelMismoMusculo(ef, SustitucionEjercicios.fueraDelBuscador).isNotEmpty(),
             descanso = TiempoEntreno.fmtTiempo(d.descanso(lugar).toDouble()),
             comentarios = _comentarios.value.comentarios(lugar),
             descansoSegundos = d.descanso(lugar),
@@ -1380,7 +1382,7 @@ class ModeloEntreno(
     /** Los sustitutos del lugar (mismo patrón y músculo, otro equipo primero, 30), filtrados por la búsqueda del modal. */
     fun sustitutos(lugar: String, busqueda: String = ""): List<SustitutoEjercicio> {
         val ex = _dia.value.ejercicio(lugar) ?: return emptyList()
-        return SustitucionesEntreno.filtrar(_catalogo.value.sustitutos(efectivo(ex)), busqueda)
+        return SustitucionesEntreno.filtrar(_catalogo.value.sustitutos(efectivo(ex), SustitucionEjercicios.fueraDelBuscador), busqueda)
     }
 
     /**
@@ -1393,7 +1395,7 @@ class ModeloEntreno(
     /** Los otros ejercicios del mismo músculo, con otro movimiento (la sección de abajo de «Sustituir»; Mati, 20-oct). */
     fun otrosDelMismoMusculo(lugar: String, busqueda: String = ""): List<SustitutoEjercicio> {
         val ex = _dia.value.ejercicio(lugar) ?: return emptyList()
-        return SustitucionesEntreno.filtrar(_catalogo.value.otrosDelMismoMusculo(efectivo(ex)), busqueda)
+        return SustitucionesEntreno.filtrar(_catalogo.value.otrosDelMismoMusculo(efectivo(ex), SustitucionEjercicios.fueraDelBuscador), busqueda)
     }
 
     /** El "🔒 Fijar" arranca como estaba la sustitución previa (al cambiar de sustituto no se pierde). */

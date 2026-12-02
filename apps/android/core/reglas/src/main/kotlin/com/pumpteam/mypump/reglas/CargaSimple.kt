@@ -285,6 +285,13 @@ class CargaSimple(
     var cargaCambioDesdeOK: Boolean = false
         private set
 
+    /**
+     * Hotfix 2.3.4 (01/12, «Elegí la carga» gris sin historial): ya llegó la respuesta del historial, aunque venga vacía.
+     * Mientras no, sin carga el + no arranca desde 0: el historial puede traer la de la vez pasada y una carga puesta antes
+     * la taparía, porque [cargaSimple] solo rescata una carga vacía. Lo pone el día. Igual que en iOS.
+     */
+    var historialListo: Boolean = true
+
     init {
         val pauta = Progresiones.pauta(e, semana)
         repsPlan = pauta.reps
@@ -410,9 +417,23 @@ class CargaSimple(
         cambiarSeries({ !it.confirmada }) { it.copy(kg = kg) }
     }
 
+    /** Sin peso conocido y con el historial ya respondido (primera vez, o un sustituto sin historial): «Escribí el peso». */
+    val pideElPeso: Boolean get() = !sinKg && carga == null && historialListo
+
+    /** El + y el − de la carga andan: hay carga, o ya se sabe que no hay historial. */
+    val puedeMoverCarga: Boolean get() = !sinKg && (carga != null || historialListo)
+
+    /** Lo mismo para el peso de una serie, con «Mismo peso» destildado. */
+    fun puedeMoverKg(i: Int): Boolean = !sinKg && i in series.indices && (series[i].kg != null || historialListo)
+
+    /**
+     * Hotfix 2.3.4: sin carga (sin historial o un sustituto nuevo) el + arranca desde 0 con el paso del equipo (2,5 en barra,
+     * 5 en máquina, 1 en mancuerna). El − desde la nada no inventa un 0. Con el historial en camino, nada.
+     */
     fun moverCarga(pasos: Int) {
-        val c = carga ?: return
-        fijarCarga(AumentoCarga.mover(c, pasos, equipo))
+        val c = carga
+        if (c == null && !(pasos > 0 && historialListo)) return
+        fijarCarga(AumentoCarga.mover(c ?: 0.0, pasos, equipo))
     }
 
     internal fun marcarAjenas(indices: Set<Int>) {
@@ -475,9 +496,12 @@ class CargaSimple(
         series = series.mapIndexed { j, x -> if (j == i) x.copy(kg = kg) else x }
     }
 
+    /** Como [moverCarga]: sin peso, el + arranca desde 0 (con el historial ya respondido). */
     fun moverKg(i: Int, pasos: Int) {
-        val k = series.getOrNull(i)?.kg ?: return
-        fijarKg(i, AumentoCarga.mover(k, pasos, equipo))
+        val s = series.getOrNull(i) ?: return
+        val k = s.kg
+        if (k == null && !(pasos > 0 && historialListo)) return
+        fijarKg(i, AumentoCarga.mover(k ?: 0.0, pasos, equipo))
     }
 
     // ── Reps ──

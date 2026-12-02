@@ -25,6 +25,16 @@ import com.pumpteam.mypump.modelos.listaEstricta
 /** Funciones puras de la sustitución: normalizar, resolver un nombre por reglas, traducir y ordenar. */
 object SustitucionEjercicios {
     /**
+     * Hotfix 2.3.4 (Mati, 01/12): ejercicios tras nuca que ya no se ofrecen al sustituir. Siguen en el catálogo (el del
+     * servidor los trae igual), así que se resuelven como siempre y quien ya eligió uno lo sigue viendo: la sustitución
+     * guarda su nombre, sus fotos y su equipo. Solo dejan de poder elegirse. «Press» de Chain_Press y de
+     * Seated_Triceps_Press NO va acá. Igual que en iOS.
+     */
+    val fueraDelBuscador: Set<String> = setOf(
+        "Neck_Press", "Push_Press_-_Behind_the_Neck", "Standing_Barbell_Press_Behind_Neck", "Wide-Grip_Pulldown_Behind_The_Neck",
+    )
+
+    /**
      * `_norm`: minúsculas, sin las tildes que lista, sin paréntesis, sin el sufijo `-d1-0` del id, solo alfanumérico y
      * espacios colapsados. Es la del RPC `mypump_match_ejercicio_por_nombre`; NO es `claveEjercicio` (esa usa NFD).
      */
@@ -482,11 +492,18 @@ class CatalogoEjercicios(val entradas: List<EntradaCatalogoEjercicio>) {
     fun resolver(ex: Ejercicio): EntradaCatalogoEjercicio? = resolver(ReferenciaEjercicio(ex))
 
     /** `findSubstitutes`: mismo patrón y mismo músculo, otro equipo primero, alfabético, sin repetir nombre+equipo, 30. */
-    fun sustitutos(r: ReferenciaEjercicio): List<SustitutoEjercicio> {
+    /**
+     * [excluir]: slugs que no se ofrecen ([SustitucionEjercicios.fueraDelBuscador]). Salen antes de quitar los nombres
+     * repetidos, así otra fila con el mismo nombre y equipo (el jalón al pecho de siempre) ocupa su lugar. Vacío = la web.
+     */
+    fun sustitutos(r: ReferenciaEjercicio, excluir: Set<String> = emptySet()): List<SustitutoEjercicio> {
         val original = resolver(r) ?: return emptyList()
         val patron = verdadero(original.patronMovimiento) ?: return emptyList()
         val candidatos = entradas
-            .filter { it.patronMovimiento == patron && it.primaryMuscle == original.primaryMuscle && it.slugEn != original.slugEn }
+            .filter {
+                it.patronMovimiento == patron && it.primaryMuscle == original.primaryMuscle && it.slugEn != original.slugEn &&
+                    (it.slugEn ?: "") !in excluir
+            }
             .map { SustitutoEjercicio(it, mismoEquipo = it.equipment == original.equipment) }
         // El sort de JS es estable: lo que empata queda en el orden del catálogo. La clave de colación de cada nombre se
         // calcula una vez y no en cada comparación.
@@ -508,16 +525,16 @@ class CatalogoEjercicios(val entradas: List<EntradaCatalogoEjercicio>) {
      * aparecen para un remo), sin nombres que no se tradujeron ni el «Press» suelto, ni el nombre de otro ejercicio
      * ([nombreDeOtroEjercicio]), otro equipo primero, alfabético, sin repetir nombre+equipo, 30. Igual que en iOS.
      */
-    fun otrosDelMismoMusculo(r: ReferenciaEjercicio): List<SustitutoEjercicio> {
+    fun otrosDelMismoMusculo(r: ReferenciaEjercicio, excluir: Set<String> = emptySet()): List<SustitutoEjercicio> {
         val original = resolver(r) ?: return emptyList()
         val patron = verdadero(original.patronMovimiento) ?: return emptyList()
         val musculo = verdadero(original.primaryMuscle) ?: return emptyList()
-        val deArriba = sustitutos(r).map { it.nombre to it.equipo }
+        val deArriba = sustitutos(r, excluir).map { it.nombre to it.equipo }
         val propio = SustitucionEjercicios.castellano(original) to SustitucionEjercicios.etiquetaEquipo(original)
         val candidatos = entradas
             .filter {
                 it.primaryMuscle == musculo && verdadero(it.patronMovimiento) != null && it.patronMovimiento != patron &&
-                    it.slugEn != original.slugEn && musculoDePatron(it.patronMovimiento) == musculo
+                    it.slugEn != original.slugEn && musculoDePatron(it.patronMovimiento) == musculo && (it.slugEn ?: "") !in excluir
             }
             .map { SustitutoEjercicio(it, mismoEquipo = it.equipment == original.equipment) }
             .filter { it.nombre.isNotEmpty() && it.nombre != "Press" && it.nombre != it.nombreIngles && !nombreDeOtroEjercicio(it) }
@@ -532,10 +549,10 @@ class CatalogoEjercicios(val entradas: List<EntradaCatalogoEjercicio>) {
     }
 
     /** Los otros del mismo músculo para la tarjeta, resueltos sobre el original (como [sustitutos]). */
-    fun otrosDelMismoMusculo(ef: EjercicioEfectivo): List<SustitutoEjercicio> {
+    fun otrosDelMismoMusculo(ef: EjercicioEfectivo, excluir: Set<String> = emptySet()): List<SustitutoEjercicio> {
         val tipo = ReglasEjercicio.tipoNormalizado(ef.ejercicio.tipo)
         if (tipo == "calentamiento" || tipo == "cardio" || esCardio(ef)) return emptyList()
-        return otrosDelMismoMusculo(referenciaDeLasListas(ef))
+        return otrosDelMismoMusculo(referenciaDeLasListas(ef), excluir)
     }
 
     /** `getEffectiveEx(ex)` con `STATE.exerciseSwaps[ex.id]` = [sustitucion]. */
@@ -564,11 +581,11 @@ class CatalogoEjercicios(val entradas: List<EntradaCatalogoEjercicio>) {
     }
 
     /** `exGetSubs`: los sustitutos que ofrece la tarjeta, resueltos sobre el original. Ni calentamiento ni cardio. */
-    fun sustitutos(ef: EjercicioEfectivo): List<SustitutoEjercicio> {
+    fun sustitutos(ef: EjercicioEfectivo, excluir: Set<String> = emptySet()): List<SustitutoEjercicio> {
         if (esCardio(ef)) return sustitutosDeCardio(ef)
         val tipo = ReglasEjercicio.tipoNormalizado(ef.ejercicio.tipo)
         if (tipo == "calentamiento" || tipo == "cardio") return emptyList()
-        return sustitutos(referenciaDeLasListas(ef))
+        return sustitutos(referenciaDeLasListas(ef), excluir)
     }
 
     /**
