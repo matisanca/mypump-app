@@ -410,6 +410,15 @@ window.MyPump.foodSwap = {
  */
 window.MyPump.exerciseSwap = {
 
+  // 01/12 (Mati, como SustitucionEjercicios.fueraDelBuscador de las apps 2.3.4): ejercicios tras nuca que ya no se
+  // ofrecen al sustituir. Siguen en el catálogo, así que se resuelven como siempre: el plan que trae uno lo muestra y
+  // quien ya eligió uno lo sigue viendo (el swap guarda su nombre y sus fotos), con su «Volver a…». Solo dejan de poder
+  // elegirse. «Press» de Chain_Press y de Seated_Triceps_Press NO va acá. Una sola lista: findSubstitutes la aplica y de
+  // ahí salen el botón, el buscador y searchSubstitutes.
+  FUERA_DEL_BUSCADOR: new Set([
+    'Neck_Press', 'Push_Press_-_Behind_the_Neck', 'Standing_Barbell_Press_Behind_Neck', 'Wide-Grip_Pulldown_Behind_The_Neck',
+  ]),
+
   // Etiquetas legibles de equipamiento (free-exercise-db → español).
   EQUIP_LABEL: {
     'machine':       'Máquina',
@@ -706,7 +715,8 @@ window.MyPump.exerciseSwap = {
       .filter(e =>
         e.patron_movimiento === patron &&    // MISMO gesto exacto (hard filter)
         e.primary_muscle === muscle &&       // MISMO músculo
-        e.slug_en !== entry.slug_en          // excluir el original
+        e.slug_en !== entry.slug_en &&       // excluir el original
+        !this.FUERA_DEL_BUSCADOR.has(e.slug_en)   // tras nuca: no se ofrece (antes del dedup, como las apps)
       )
       .map(e => ({
         slug:          e.slug_en,

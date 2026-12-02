@@ -67,7 +67,7 @@ console.log('F2 · las lecturas tienen tope');
 
 console.log('F3 · la dieta que no llegó por un corte');
 {
-  const ctx = { console, localStorage: new Map(), TOKEN: 'tok' };
+  const ctx = { console, localStorage: new Map(), TOKEN: 'tok', _ICO_COMIDA: { cubiertos: '<svg></svg>' } };
   ctx.localStorage.getItem = (k) => ctx.localStorage.has(k) ? ctx.localStorage.get(k) : null;
   ctx.localStorage.setItem = (k, v) => ctx.localStorage.set(k, String(v));
   vm.createContext(ctx);
@@ -81,12 +81,13 @@ console.log('F3 · la dieta que no llegó por un corte');
   await t('con error y sin copia: «sin red», nunca «no tiene dieta»', async () => {
     igual(ctx._dietaDelArranque(null, red, null), { dieta: null, sinRed: true, deCopia: false }, 'arranque');
     const aviso = ctx._avisoDietaOculta('sin-red');
-    if (/Todavía no tenés/.test(aviso)) throw new Error('dice que no tiene dieta');
+    if (/Todavía no (tenés|hay)/.test(aviso)) throw new Error('dice que no tiene dieta');
     if (!/Sin conexión/.test(aviso) || !/data-recargar-datos/.test(aviso)) throw new Error('falta el aviso de conexión o el botón');
   });
   await t('sin error y sin filas sí es «no tiene» (y no se muestra el ejemplo)', async () => {
     igual(ctx._dietaDelArranque(null, null, { dieta: buena }), { dieta: null, sinRed: false, deCopia: false }, 'arranque');
-    if (!/Todavía no tenés dieta/.test(ctx._avisoDietaOculta('sin-dieta'))) throw new Error('aviso');
+    // El texto de DietaView sin comidas (01/12: igual que las apps).
+    if (!/Todavía no hay plan de comidas/.test(ctx._avisoDietaOculta('sin-dieta'))) throw new Error('aviso');
   });
   await t('la copia buena no se pisa con un hueco', async () => {
     ctx.saveOfflineSnapshot({ nombre: 'A' }, { id: 'r' }, buena);

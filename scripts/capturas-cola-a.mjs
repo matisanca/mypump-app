@@ -509,7 +509,8 @@ try {
   console.log('\n▸ cuenta real sin rutina publicada');
   reiniciar({ config: { wins_app: true, lista_previa: true }, permiso: true, sinRutina: true });
   await limpiar(); pedidosDemo.length = 0; await abrir(Q);
-  comprobar(await evaluar('DATA._isDemo === true && !DEMO'), 'cae al plan de ejemplo (sin ser la demo sin cuenta)');
+  // 01/12 (B1): una cuenta sin rutina ya no cae al plan de ejemplo: es su cuenta, con Entreno vacío (como las apps).
+  comprobar(await evaluar('DATA._sinRutina === true && DATA._isDemo === false && !DEMO'), 'cuenta sin rutina: la suya, sin el plan de ejemplo');
   await esperar('!!document.querySelector("#listaPreviaHost [data-test=lista-previa]")', 8000);
   comprobar((await hay('#listaPreviaHost .lp-sola')) && de('mypump_lista_previa').length === 1, 've la lista previa (pedida al servidor con su token)');
   comprobar(de('mypump_wins_estado').length === 1, 'y se lee el estado de sus logros');
