@@ -130,9 +130,16 @@ window.mypumpDB = {
   // ─── LECTURA ──────────────────────────────────────────────
 
   // Devuelve {cliente_id, nombre, perfil} o null si token inválido.
-  // Actualiza last_accessed_at en servidor.
-  async getClienteInfo(token) {
-    const rows = await rpc('mypump_get_cliente_info', { p_token: token });
+  // Actualiza last_accessed_at en servidor. Con `soloMirar` (la abrió el equipo desde el panel) no deja registro: usa
+  // mypump_ver_cliente_info, y si la base todavía no la tiene, la de siempre.
+  async getClienteInfo(token, soloMirar) {
+    let rows = null, falta = !soloMirar;
+    if (soloMirar) {
+      rows = await rpc('mypump_ver_cliente_info', { p_token: token });
+      const e = window.mypumpDB && window.mypumpDB._lastError;
+      falta = !!e && e.code === 'PGRST202';
+    }
+    if (falta) rows = await rpc('mypump_get_cliente_info', { p_token: token });
     // Un 200 que no es una lista no dice que el token no exista: es un fallo pasajero y no cierra la sesión (como las apps).
     if (!Array.isArray(rows)) {
       if (window.mypumpDB && !window.mypumpDB._lastError) {

@@ -112,7 +112,7 @@ if (fs.existsSync(dirMig)) {
     // Solo definiciones reales: las líneas comentadas del bloque ROLLBACK no cuentan.
     for (const l of sql.split('\n')) {
       if (/^\s*--/.test(l)) continue;
-      const m = /CREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\s+([a-z0-9_]+)/i.exec(l);
+      const m = /CREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\s+(?:public\.)?([a-z0-9_]+)/i.exec(l);
       if (m) enMigraciones.add(m[1]);
     }
   }

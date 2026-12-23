@@ -439,8 +439,11 @@
       var params = new URLSearchParams(window.location.search);
       var token = params.get('t');
       if (token && TOKEN_RE.test(token)) {
+        // «Ver app» del panel (&vista=panel): se guarda acá también, por si la redirección pierde los parámetros.
+        var panel = params.get('vista') === 'panel';
+        if (panel) { try { localStorage.setItem('mypump_vista_equipo', '1'); } catch(e) {} }
         try { localStorage.setItem(TOKEN_KEY, token); } catch(e) {}
-        window.location.replace('/cliente.html?t=' + encodeURIComponent(token));
+        window.location.replace('/cliente.html?t=' + encodeURIComponent(token) + (panel ? '&vista=panel' : ''));
         return;
       }
 

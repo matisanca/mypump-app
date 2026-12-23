@@ -112,7 +112,7 @@ await caso('pantalla: con web_230 la nota de la semana va arriba de la pauta, en
   assert.match(HTML, /\.ex-nota-semana-txt\{font-size:17px/);
 });
 await caso('service worker: versión nueva de la 2.3.3', () => {
-  assert.match(SW, /^const VERSION\s+= 'v\d+-20261119-233';$/m);
+  assert.match(SW, /^const VERSION\s+= 'v\d+-20261222-233';$/m);
 });
 
 if (!process.exitCode) console.log(`test-carga-teclado: ${ok} casos ok`);
