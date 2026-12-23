@@ -5,6 +5,12 @@
         "appIDs": ["7H22AXLUS4.com.pumpteam.mypump"],
         "components": [
           {
+            "/": "*",
+            "?": { "vista": "?*" },
+            "exclude": true,
+            "comment": "Ver app desde el panel del coach: se mira en el navegador, no en la app."
+          },
+          {
             "/": "/",
             "?": { "t": "?*" },
             "comment": "Link de acceso del coach (app.mypumpteam.com/?t=TOKEN): abre la app si esta instalada."
